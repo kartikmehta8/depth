@@ -6,3 +6,4 @@ AGENTS.md
 coverage
 next-env.d.ts
 fixtures/coingecko
+docs/design/ui-spec.md

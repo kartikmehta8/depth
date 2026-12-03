@@ -3,6 +3,12 @@
  * The UI imports this module. It has no secrets and no server-only import.
  */
 
+/** A token chip on the home page. */
+export type ExampleMint = {
+  symbol: string;
+  mint: string;
+};
+
 /** Established tokens shown as examples. These four are recorded in the fixtures. */
 export const EXAMPLE_MINTS = [
   { symbol: "JUP", mint: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" },

@@ -89,6 +89,7 @@ export async function buildReport(input: {
     nowMs,
     oldestPoolCreatedAtMs: created.length === 0 ? null : Math.min(...created),
     sizeUsd: input.sizeUsd,
+    side: input.side,
   });
   const attestation = signReport({
     mint: input.mint,
