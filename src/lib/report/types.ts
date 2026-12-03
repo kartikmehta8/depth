@@ -63,6 +63,39 @@ export const depthReportSchema = z.object({
 /** A depth report. */
 export type DepthReport = z.infer<typeof depthReportSchema>;
 
+/** Trade direction the report was priced for. */
+export type TradeSide = DepthReport["query"]["side"];
+
+/** One point on the exit-cost curve. */
+export type ExitCurvePoint = DepthReport["exitCurve"][number];
+
+/** One pool in the report. */
+export type ReportPool = DepthReport["pools"][number];
+
+/** Why a pool was left out of the cost. */
+export type ExclusionReason = NonNullable<ReportPool["excludedReason"]>;
+
+/** One reason line written for a person or an agent to read. */
+export type ReportReason = DepthReport["reasons"][number];
+
+/** How serious a reason is. Text, not color, carries this. */
+export type ReasonSeverity = ReportReason["severity"];
+
+/** The page verdict. Always paired with a word and an icon. */
+export type Verdict = DepthReport["verdict"];
+
+/** The signed attestation block. The page prints it and does not verify it. */
+export type ReportAttestation = DepthReport["attestation"];
+
+/** What the report page should render, including the HTTP status. */
+export type ReportPageResult =
+  | { status: 200; report: DepthReport }
+  | { status: 400; code: "INVALID_QUERY"; detail: string }
+  | { status: 404; code: "TOKEN_NOT_FOUND" }
+  | { status: 422; code: "NO_LIQUIDITY"; mint: string }
+  | { status: 429; code: "RATE_LIMITED"; retryAfterSec: number }
+  | { status: 503; code: "UPSTREAM_UNAVAILABLE"; retryAfterSec: number };
+
 /**
  * Failure while building a report. The detail is safe for clients.
  */

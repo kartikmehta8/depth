@@ -11,6 +11,7 @@ const root = import.meta.dirname;
 export default defineConfig({
   test: {
     environment: "node",
+    setupFiles: ["./src/test/dom-setup.ts"],
     include: ["src/**/*.test.ts", "src/**/*.test.tsx", "scripts/**/*.test.ts"],
     server: {
       deps: {

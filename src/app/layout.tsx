@@ -1,5 +1,5 @@
 /**
- * @file Root layout for the placeholder shell.
+ * @file Root layout. Sets the document title and the dark shell.
  */
 
 import type { Metadata } from "next";
@@ -7,8 +7,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Depth",
+  title: {
+    default: "Depth",
+    template: "%s · Depth",
+  },
   description: "Exit cost and manipulation cost for long-tail Solana tokens.",
+  openGraph: {
+    title: "Depth",
+    description: "Exit cost and manipulation cost for long-tail Solana tokens.",
+    type: "website",
+  },
 };
 
 /**
