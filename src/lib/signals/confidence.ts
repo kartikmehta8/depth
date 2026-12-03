@@ -97,6 +97,7 @@ export function verdictFor(
  * @param input.nowMs Clock injected by the caller.
  * @param input.oldestPoolCreatedAtMs Oldest included or known pool creation time.
  * @param input.sizeUsd Trade size the exit cost was priced at.
+ * @param input.side Buy or sell. Defaults to sell.
  * @returns Reasons with their penalties.
  */
 export function collectReasons(input: {
@@ -106,6 +107,7 @@ export function collectReasons(input: {
   nowMs: number;
   oldestPoolCreatedAtMs: number | null;
   sizeUsd: number;
+  side?: "buy" | "sell";
 }): ScoredReason[] {
   const reasons: ScoredReason[] = [];
   const push = (
@@ -133,7 +135,12 @@ export function collectReasons(input: {
       "THIN_EXIT",
       "high",
       penalty,
-      thinExitMessage(input.sizeUsd, input.depth.exitCostBps, poolCount),
+      thinExitMessage(
+        input.sizeUsd,
+        input.depth.exitCostBps,
+        poolCount,
+        input.side ?? "sell",
+      ),
     );
   }
   if (input.depth.manipulationCostUsd < CHEAP_MANIPULATION_USD) {

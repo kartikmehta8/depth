@@ -121,6 +121,7 @@ body {
 :focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #000000;
 }
 
 ::placeholder {
@@ -355,16 +356,25 @@ body {
   font-size: 13px;
 }
 
-.code-well {
+.code-well,
+.url-code {
   max-width: 100%;
   overflow-x: auto;
-  background: var(--surface);
-  border-radius: 20px;
-  padding: 16px;
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
+  white-space: nowrap;
+}
+
+.code-well {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 16px;
   white-space: pre;
+}
+
+a.url-code {
+  display: block;
 }
 
 .surface {
@@ -465,6 +475,7 @@ fieldset {
 .segment input:focus-visible + span {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #000000;
 }
 
 .segment span {
@@ -667,12 +678,17 @@ fieldset {
     --card-pad: 16px;
   }
 
-  .nav-inline {
+  .nav-inline,
+  .bar-search {
     display: none;
   }
 
   .nav-sheet {
     display: block;
+  }
+
+  .menu-search {
+    padding-top: 16px;
   }
 
   .nav-sheet[open] nav {
@@ -785,7 +801,8 @@ fieldset {
     --pad: 20px;
   }
 
-  .toc-phone {
+  .toc-phone,
+  .menu-search {
     display: none;
   }
 }

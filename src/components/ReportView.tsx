@@ -23,19 +23,6 @@ import {
 import type { DepthReport } from "@/lib/report/types";
 
 /**
- * Splits a trailing percent so the unit can sit in the small suffix.
- *
- * @param formatted A figure that may end in %.
- * @returns The number and the optional unit.
- */
-function splitPercent(formatted: string): { figure: string; unit?: string } {
-  if (formatted.endsWith("%")) {
-    return { figure: formatted.slice(0, -1), unit: "%" };
-  }
-  return { figure: formatted };
-}
-
-/**
  * Shortens a mint in the middle. The title attribute keeps the full value.
  *
  * @param value The full mint.
@@ -64,8 +51,6 @@ export function ReportView({
   locale?: string;
 }) {
   const sideLabel = report.query.side === "buy" ? "Buy" : "Sell";
-  const exit = splitPercent(formatBpsAsPercent(report.exitCostBps));
-  const confidence = splitPercent(formatConfidence(report.confidence));
   const json = JSON.stringify(report, null, 2);
   const announcement = `Report ready. Verdict ${report.verdict}. Exit cost ${formatBpsAsPercent(report.exitCostBps)} for ${formatUsdCompact(report.query.sizeUsd)} ${report.query.side}.`;
 
@@ -98,7 +83,7 @@ export function ReportView({
             <p className="meta">
               Generated {formatTimestamp(report.generatedAt, locale)}
             </p>
-            <CopyJsonButton json={json} />
+            <CopyJsonButton json={json} tone="quiet" />
             <p className="faint">Pool and price data from CoinGecko.</p>
           </div>
         </div>
@@ -136,7 +121,10 @@ export function ReportView({
           Costs
         </h2>
         <dl className="kpi-strip">
-          <StatTile label="Exit cost" value={exit.figure} unit={exit.unit} />
+          <StatTile
+            label="Exit cost"
+            value={formatBpsAsPercent(report.exitCostBps)}
+          />
           <StatTile
             label="Manipulation cost"
             value={formatUsdCompact(report.manipulationCostUsd)}
@@ -144,8 +132,7 @@ export function ReportView({
           />
           <StatTile
             label="Confidence"
-            value={confidence.figure}
-            unit={confidence.unit}
+            value={formatConfidence(report.confidence)}
           />
         </dl>
       </section>

@@ -35,9 +35,9 @@ test("formats basis points as a percent", () => {
   expect(formatBpsAsPercent(0)).toBe("0%");
 });
 
-test("formats confidence from a fraction or a percent", () => {
-  expect(formatConfidence(0.74)).toBe("74%");
+test("formats confidence on the 0 to 100 scale", () => {
   expect(formatConfidence(74)).toBe("74%");
+  expect(formatConfidence(100)).toBe("100%");
   expect(formatConfidence(Number.NaN)).toBe("n/a");
 });
 

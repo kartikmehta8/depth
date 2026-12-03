@@ -72,12 +72,15 @@ export function formatBpsAsPercent(costBps: number): string {
  * @param sizeUsd The trade size the cost was priced at.
  * @param exitCostBps The exit cost.
  * @param poolCount How many pools were included.
+ * @param side Buy or sell. The sentence uses that verb. Defaults to sell.
  * @returns The reason message.
  */
 export function thinExitMessage(
   sizeUsd: number,
   exitCostBps: number,
   poolCount: number,
+  side: "buy" | "sell" = "sell",
 ): string {
-  return `Selling ${formatUsd(sizeUsd)} costs ${formatBpsAsPercent(exitCostBps)} across ${countFormat.format(poolCount)} pools.`;
+  const verb = side === "buy" ? "Buying" : "Selling";
+  return `${verb} ${formatUsd(sizeUsd)} costs ${formatBpsAsPercent(exitCostBps)} across ${countFormat.format(poolCount)} pools.`;
 }

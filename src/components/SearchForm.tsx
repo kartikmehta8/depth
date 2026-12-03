@@ -45,9 +45,20 @@ export function SearchForm({
     function onOnline() {
       setError((current) => (current === OFFLINE ? null : current));
     }
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") {
+        return;
+      }
+      const menu = document.querySelector("details.nav-sheet[open]");
+      if (menu instanceof HTMLDetailsElement) {
+        menu.open = false;
+      }
+    }
     window.addEventListener("online", onOnline);
+    window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("online", onOnline);
+      window.removeEventListener("keydown", onKey);
     };
   }, []);
 
@@ -132,7 +143,7 @@ export function SearchForm({
           {error}
         </p>
       )}
-      {variant === "page" ? (
+      {variant === "page" && examples.length > 0 ? (
         <div>
           <p id="example-mints" className="faint">
             Try an example

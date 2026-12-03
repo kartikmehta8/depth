@@ -34,6 +34,7 @@ export type Assessment = {
  * @param input.nowMs Clock for the age check, in unix milliseconds.
  * @param input.oldestPoolCreatedAtMs Creation time of the oldest pool, or null.
  * @param input.sizeUsd Trade size the exit cost was priced at.
+ * @param input.side Buy or sell. Defaults to sell so the thin-exit sentence matches.
  * @returns Confidence, verdict, and reasons. Messages do not include the token name.
  */
 export function assessToken(input: {
@@ -43,6 +44,7 @@ export function assessToken(input: {
   nowMs: number;
   oldestPoolCreatedAtMs: number | null;
   sizeUsd: number;
+  side?: "buy" | "sell";
 }): Assessment {
   const ratio = organicVolumeRatio(input.trades);
   const scored = collectReasons({
@@ -52,6 +54,7 @@ export function assessToken(input: {
     nowMs: input.nowMs,
     oldestPoolCreatedAtMs: input.oldestPoolCreatedAtMs,
     sizeUsd: input.sizeUsd,
+    side: input.side,
   });
   const confidence = confidenceFrom(scored);
   return {

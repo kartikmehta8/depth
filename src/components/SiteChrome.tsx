@@ -52,10 +52,17 @@ export function SiteHeader({
           <summary className="menu-button" aria-label="Open menu">
             Menu
           </summary>
-          <nav aria-label="Primary">{links}</nav>
+          <nav aria-label="Primary">
+            {links}
+            {showSearch ? (
+              <div className="menu-search">
+                <SearchForm variant="page" />
+              </div>
+            ) : null}
+          </nav>
         </details>
         {showSearch ? (
-          <div className="top-search">
+          <div className="top-search bar-search">
             <SearchForm variant="compact" />
           </div>
         ) : null}

@@ -37,12 +37,10 @@ export default function HomePage() {
             Paid calls are {formatUsd(priceUsd)} per call. The browser report is
             free and rate limited.
           </p>
-          <p>
-            MCP URL:{" "}
-            <a className="break-all underline" href={`${siteUrl}/api/mcp`}>
-              {siteUrl}/api/mcp
-            </a>
-          </p>
+          <p>MCP URL</p>
+          <a className="url-code underline" href={`${siteUrl}/api/mcp`}>
+            {siteUrl}/api/mcp
+          </a>
           <div>
             <h3 className="faint">curl</h3>
             <pre className="code-well">{curl}</pre>

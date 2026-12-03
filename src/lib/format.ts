@@ -129,18 +129,16 @@ export function formatBpsAsPercent(costBps: number): string {
 
 /**
  * Prints a confidence score as a percent.
- * Values from 0 to 1 are fractions. Larger values are already percents.
- * A score of exactly 1 is 100%.
+ * The engine scores 0 through 100. The number is already a percent.
  *
  * @param value The confidence from the report.
  * @returns A percent string such as "74%", or "n/a".
  */
 export function formatConfidence(value: number): string {
   return formatFinite(value, (finite) => {
-    const percent = finite <= 1 ? finite * 100 : finite;
     const text = new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 0,
-    }).format(percent);
+    }).format(finite);
     return `${text}%`;
   });
 }
@@ -155,7 +153,12 @@ export function formatRatio(value: number | null): string {
   if (value === null) {
     return "n/a";
   }
-  return formatConfidence(value);
+  return formatFinite(value, (finite) => {
+    const text = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0,
+    }).format(finite * 100);
+    return `${text}%`;
+  });
 }
 
 /**

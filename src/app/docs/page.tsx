@@ -1,11 +1,16 @@
 /**
- * @file Human docs. Swap this copy for src/lib/docs/openapi.ts when that module lands.
+ * @file Human docs rendered from src/lib/docs/openapi.ts.
+ * The same module feeds /llms.txt and /openapi.json.
  */
 
 import type { Metadata } from "next";
 
 import { PageShell } from "@/components/SiteChrome";
-import { EXAMPLE_MINTS } from "@/lib/example-mints";
+import {
+  depthQueryParameters,
+  llmsText,
+  openApiDocument,
+} from "@/lib/docs/openapi";
 import { formatUsd } from "@/lib/format";
 import { readPublicCopy } from "@/lib/public-copy";
 
@@ -20,28 +25,102 @@ export const metadata: Metadata = {
   },
 };
 
+type DocsBlock = { kind: "text"; text: string } | { kind: "url"; href: string };
+
+type DocsSection = {
+  id: string;
+  heading: string;
+  blocks: DocsBlock[];
+};
+
 /**
- * Renders the human version of the API contract.
+ * Turns one llms.txt list line into text plus a URL that must not break.
+ *
+ * @param line A markdown list line.
+ * @returns Blocks for that line.
+ */
+function blocksForLine(line: string): DocsBlock[] {
+  const match = line.match(/\[([^\]]+)\]\(([^)]+)\)/);
+  if (match === null) {
+    return [{ kind: "text", text: line.replace(/^- /, "") }];
+  }
+  const label = match[1] ?? "";
+  const href = match[2] ?? "";
+  const start = (match.index ?? 0) + match[0].length;
+  const after = line.slice(start).trim();
+  const text = after.startsWith(":")
+    ? `${label}${after}`
+    : `${label}. ${after}`.trim();
+  return [
+    { kind: "text", text },
+    { kind: "url", href },
+  ];
+}
+
+/**
+ * Splits llms.txt into headed sections. URLs stay in their own blocks.
+ *
+ * @param source The llms.txt body.
+ * @returns Sections after the opening title.
+ */
+function sectionsFromLlms(source: string): {
+  quote: string;
+  sections: DocsSection[];
+} {
+  const sections: DocsSection[] = [];
+  let quote = "";
+  let current: DocsSection | undefined;
+  for (const raw of source.split("\n")) {
+    const line = raw.trim();
+    if (line.startsWith("## ")) {
+      const heading = line.slice(3);
+      current = {
+        id: heading.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        heading,
+        blocks: [],
+      };
+      sections.push(current);
+      continue;
+    }
+    if (line.startsWith("> ")) {
+      quote = line.slice(2);
+      continue;
+    }
+    if (line === "" || line.startsWith("# ") || current === undefined) {
+      continue;
+    }
+    current.blocks.push(...blocksForLine(line));
+  }
+  return { quote, sections };
+}
+
+/**
+ * Renders the human version of the API contract from the OpenAPI module.
  *
  * @returns The docs page.
  */
 export default function DocsPage() {
   const { siteUrl, priceUsd } = readPublicCopy();
-  const jup = EXAMPLE_MINTS[0]?.mint ?? "";
+  const parsed = sectionsFromLlms(llmsText(siteUrl));
+  const responses = openApiDocument.paths["/api/v1/depth"].get.responses;
+  const errorItems = Object.entries(responses).filter(
+    ([status]) => status !== "200",
+  );
+  const toc = [
+    ...parsed.sections.map((section) => ({
+      href: `#${section.id}`,
+      label: section.heading,
+    })),
+    { href: "#query", label: "Query" },
+    { href: "#errors", label: "Errors" },
+  ];
   const links = (
     <ul className="stack">
-      <li>
-        <a href="#paid-api">Call the paid API</a>
-      </li>
-      <li>
-        <a href="#query">Query</a>
-      </li>
-      <li>
-        <a href="#report">What you get back</a>
-      </li>
-      <li>
-        <a href="#errors">Errors</a>
-      </li>
+      {toc.map((item) => (
+        <li key={item.href}>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
     </ul>
   );
 
@@ -59,62 +138,42 @@ export default function DocsPage() {
         <article className="stack">
           <header className="stack">
             <h1 className="page-title">Docs</h1>
-            <p>
-              Depth answers two questions: what a trade will cost to exit, and
-              how cheap it is to fake the price. The browser, the paid API, and
-              MCP share one report.
-            </p>
+            <p>{parsed.quote}</p>
+            <p>Each paid call costs {formatUsd(priceUsd)} per call.</p>
           </header>
-          <section id="paid-api" className="stack">
-            <h2 className="section-title">Call the paid API</h2>
-            <p>
-              Each paid call costs {formatUsd(priceUsd)} per call. A call
-              without payment returns 402.
-            </p>
-            <pre className="code-well">
-              {`curl -sS "${siteUrl}/api/v1/depth?mint=${jup}&size_usd=1000&side=sell"`}
-            </pre>
-            <p>
-              The report page does not call that URL. It builds the report on
-              the server. MCP is at{" "}
-              <span className="break-all font-mono">{siteUrl}/api/mcp</span>,
-              tool <span className="font-mono">get_depth</span>.
-            </p>
-          </section>
+          {parsed.sections.map((section) => (
+            <section key={section.id} id={section.id} className="stack">
+              <h2 className="section-title">{section.heading}</h2>
+              {section.blocks.map((block) =>
+                block.kind === "url" ? (
+                  <p key={block.href} className="url-code">
+                    {block.href}
+                  </p>
+                ) : (
+                  <p key={block.text}>{block.text}</p>
+                ),
+              )}
+            </section>
+          ))}
           <section id="query" className="stack">
             <h2 className="section-title">Query</h2>
             <ul className="stack list-disc pl-5">
-              <li>mint: required, base58, 32 bytes.</li>
-              <li>
-                size_usd: USD notional, default 1000. size is an alias. Max
-                1000000.
-              </li>
-              <li>side: buy or sell. Default sell.</li>
+              {depthQueryParameters.map((parameter) => (
+                <li key={parameter.name}>
+                  {parameter.name}: {parameter.description}
+                  {parameter.required ? " Required." : ""}
+                </li>
+              ))}
             </ul>
-          </section>
-          <section id="report" className="stack">
-            <h2 className="section-title">What you get back</h2>
-            <p>
-              Exit cost in basis points, a curve by size, manipulation cost in
-              USD, confidence, a verdict (ok, caution, or avoid), reasons,
-              pools, and an Ed25519 attestation. Token symbols are untrusted
-              text.
-            </p>
           </section>
           <section id="errors" className="stack">
             <h2 className="section-title">Errors</h2>
             <ul className="stack list-disc pl-5">
-              <li>400 INVALID_QUERY: bad mint, size, or side.</li>
-              <li>404 TOKEN_NOT_FOUND: the mint is well formed and unknown.</li>
-              <li>
-                422 NO_LIQUIDITY: no usable pool. The page shows an empty
-                report.
-              </li>
-              <li>
-                429 RATE_LIMITED: the free surfaces share 20 requests per minute
-                per IP.
-              </li>
-              <li>503 UPSTREAM_UNAVAILABLE: the source failed. Try again.</li>
+              {errorItems.map(([status, response]) => (
+                <li key={status}>
+                  {status}: {response.description}
+                </li>
+              ))}
             </ul>
           </section>
         </article>

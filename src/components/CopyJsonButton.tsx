@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 export function CopyJsonButton({
   json,
   label = "Copy report JSON",
-  tone = "primary",
+  tone = "quiet",
 }: {
   json: string;
   label?: string;
