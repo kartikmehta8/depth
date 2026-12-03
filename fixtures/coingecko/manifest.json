@@ -128,18 +128,18 @@
       "recordedAt": "2026-12-03T18:50:33.644Z"
     },
     {
-      "mint": "CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
-      "symbol": "GOTF",
-      "label": "collapsed",
-      "reason": "Dropped 96.2% from the highest hourly high to the latest close.",
-      "recordedAt": "2026-12-03T18:50:33.644Z"
-    },
-    {
       "mint": "3teWkCgy2JN8FsNmCZJq22nSqpLZPRS9YyhX4Evxpump",
       "symbol": "Suki",
       "label": "collapsed",
       "reason": "Dropped 99.1% from the highest hourly high to the latest close.",
       "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "ykxo6TEoYXLMduGwyY8mT6SjGkfnwFnBZVmsUdWpump",
+      "symbol": "USOI",
+      "label": "collapsed",
+      "reason": "Dropped 100.0% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:37:00.946Z"
     }
   ]
 }

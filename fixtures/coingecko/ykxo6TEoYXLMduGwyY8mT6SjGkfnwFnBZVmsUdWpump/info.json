@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": "solana_ykxo6TEoYXLMduGwyY8mT6SjGkfnwFnBZVmsUdWpump",
+    "type": "token",
+    "attributes": {
+      "address": "ykxo6TEoYXLMduGwyY8mT6SjGkfnwFnBZVmsUdWpump",
+      "name": "USOI",
+      "symbol": "USOI",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/ipfjtgdkdu70qscsgbi5qpbz86p2",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/o6srd1emjoojiag5ta40s6v5lpj4",
+        "small": "https://assets.geckoterminal.com/fdv8eu5r7yzjo0fcyyqnvmcgcch3",
+        "large": "https://assets.geckoterminal.com/ipfjtgdkdu70qscsgbi5qpbz86p2"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "description": "The US Oil Index For The Digital Age   \ud83d\udd25\ud83d\udd25\ud83d\udd25",
+      "gt_score": 53.246753246753244,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 100.0,
+        "creation": 0.0,
+        "info": 20.0,
+        "holders": 50.0
+      },
+      "gt_verified": false,
+      "categories": [
+        "Pump Fun"
+      ],
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "holders": {
+        "count": 30,
+        "distribution_percentage": {
+          "top_10": "99.9999",
+          "11_20": "0.0",
+          "21_40": "0.0",
+          "rest": "0.0001"
+        },
+        "last_updated": "2026-12-03T18:55:43Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "RKBRaR4WNJ71z1JaExNfMn6qLY5LGWzNpCTKiCsEBpo",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100.0,
+        "completed": true,
+        "completed_at": "2026-12-02T19:02:44.000Z",
+        "migrated_destination_pool_address": "5LXuRjcxgVxvUdarMbYD9kGNPnUTq8FAgMTcVApq2CaS"
+      }
+    }
+  }
+}
