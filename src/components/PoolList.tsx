@@ -13,17 +13,14 @@ const EXCLUSION_LABEL: Record<ExclusionReason, string> = {
 };
 
 /**
- * Prints whether a pool was included, and why it was left out.
+ * Prints why a pool was left out.
  *
  * @param pool The pool row.
- * @returns A short status phrase.
+ * @returns A short reason, or a dash when the pool is included.
  */
-function poolStatus(pool: ReportPool): string {
-  if (pool.included) {
-    return "Included";
-  }
-  if (pool.excludedReason === undefined) {
-    return "Excluded";
+function exclusionText(pool: ReportPool): string {
+  if (pool.included || pool.excludedReason === undefined) {
+    return "-";
   }
   return `Excluded: ${EXCLUSION_LABEL[pool.excludedReason]}`;
 }
@@ -36,10 +33,11 @@ function poolStatus(pool: ReportPool): string {
  */
 export function PoolList({ pools }: { pools: readonly ReportPool[] }) {
   return (
-    <section aria-labelledby="pools-heading" className="flex flex-col gap-3">
-      <h2 id="pools-heading" className="text-lg font-medium">
+    <section id="pools" aria-labelledby="pools-heading" className="stack">
+      <h2 id="pools-heading" className="section-title">
         Pools
       </h2>
+      <p className="faint">{pools.length} pools</p>
       {pools.length === 0 ? (
         <p>No pools returned.</p>
       ) : (
@@ -47,27 +45,33 @@ export function PoolList({ pools }: { pools: readonly ReportPool[] }) {
           <caption className="sr-only">Pools used for this report</caption>
           <thead>
             <tr>
-              <th scope="col">Venue</th>
+              <th scope="col">DEX</th>
               <th scope="col">Model</th>
               <th scope="col">Reserve</th>
-              <th scope="col">Status</th>
+              <th scope="col">Included</th>
+              <th scope="col">Reason</th>
               <th scope="col">Address</th>
             </tr>
           </thead>
           <tbody>
             {pools.map((pool) => (
-              <tr key={pool.address}>
-                <td data-label="Venue" className="break-words">
+              <tr
+                key={pool.address}
+                className={pool.included ? undefined : "is-excluded"}
+              >
+                <td data-label="DEX" className="break-words">
                   {pool.dexId}
                 </td>
                 <td data-label="Model">{pool.model}</td>
                 <td data-label="Reserve">
                   {formatUsdCompact(pool.reserveUsd)}
                 </td>
-                <td data-label="Status">{poolStatus(pool)}</td>
+                <td data-label="Included">{pool.included ? "Yes" : "No"}</td>
+                <td data-label="Reason">{exclusionText(pool)}</td>
                 <td
                   data-label="Address"
                   className="break-all font-mono text-sm"
+                  title={pool.address}
                 >
                   {pool.address}
                 </td>

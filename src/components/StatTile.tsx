@@ -1,31 +1,31 @@
 /**
- * @file One labeled number on the report.
+ * @file One cell of the divided cost strip.
  */
 
 /**
  * Shows a single report figure with its label.
  *
  * @param props.label The name of the figure.
- * @param props.value The formatted figure.
- * @param props.detail Optional context under the value.
- * @returns The tile.
+ * @param props.value The formatted figure, without its unit suffix.
+ * @param props.unit A short suffix such as % or USD.
+ * @returns The cell.
  */
 export function StatTile({
   label,
   value,
-  detail,
+  unit,
 }: {
   label: string;
   value: string;
-  detail?: string;
+  unit?: string;
 }) {
   return (
-    <section className="rounded-card border border-border bg-raised p-4">
-      <h2 className="text-sm text-muted">{label}</h2>
-      <p className="mt-2 font-mono text-2xl font-medium">{value}</p>
-      {detail === undefined ? null : (
-        <p className="mt-1 text-sm text-muted">{detail}</p>
-      )}
-    </section>
+    <div className="kpi-cell">
+      <dt>{label}</dt>
+      <dd>
+        <span className="kpi-value">{value}</span>
+        {unit === undefined ? null : <span className="kpi-unit">{unit}</span>}
+      </dd>
+    </div>
   );
 }

@@ -1,50 +1,93 @@
 /**
- * @file Shared page chrome: skip link, header, and the content column.
+ * @file Shared page chrome: skip link, 48px top bar, and the canvas.
  */
 
 import Link from "next/link";
 
+import { SearchForm } from "@/components/SearchForm";
+
 import type { ReactNode } from "react";
 
+type CurrentPage = "home" | "docs" | "report";
+
 /**
- * Renders the top bar with the wordmark and the docs link.
+ * Renders the wordmark, primary links, and the compact search when asked.
  *
- * @returns The site header.
+ * @param props.current Which destination is open, so the matching link is bright.
+ * @param props.showSearch Compact mint search. Off on the home page.
+ * @returns The top bar.
  */
-export function SiteHeader() {
+export function SiteHeader({
+  current,
+  showSearch = false,
+}: {
+  current: CurrentPage;
+  showSearch?: boolean;
+}) {
+  const homeClass = current === "home" ? "nav-link is-active" : "nav-link";
+  const docsClass = current === "docs" ? "nav-link is-active" : "nav-link";
+
+  const links = (
+    <>
+      <Link className={homeClass} href="/">
+        Home
+      </Link>
+      <Link className={docsClass} href="/docs">
+        Docs
+      </Link>
+    </>
+  );
+
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
+    <header className="topbar">
+      <div className="topbar-inner">
+        <Link className="wordmark" href="/">
+          <span className="wordmark-tick" aria-hidden="true" />
           Depth
         </Link>
-        <nav aria-label="Site">
-          <Link href="/docs" className="inline-flex min-h-11 items-center px-2">
-            Docs
-          </Link>
+        <nav className="nav-inline" aria-label="Primary">
+          {links}
         </nav>
+        <details className="nav-sheet">
+          <summary className="menu-button" aria-label="Open menu">
+            Menu
+          </summary>
+          <nav aria-label="Primary">{links}</nav>
+        </details>
+        {showSearch ? (
+          <div className="top-search">
+            <SearchForm variant="compact" />
+          </div>
+        ) : null}
       </div>
     </header>
   );
 }
 
 /**
- * Wraps a page with the header, a skip link, and a centered column.
+ * Wraps a page with the header, a skip link, and the centered canvas.
  *
+ * @param props.current Which destination is open.
+ * @param props.showSearch Compact mint search in the top bar.
  * @param props.children The page body.
  * @returns The chrome around one page.
  */
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  current,
+  showSearch = false,
+}: {
+  children: ReactNode;
+  current: CurrentPage;
+  showSearch?: boolean;
+}) {
   return (
     <>
-      <a className="skip-link" href="#content">
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
-      <main
-        id="content"
-        className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 sm:px-6 sm:py-10 lg:px-8"
-      >
+      <SiteHeader current={current} showSearch={showSearch} />
+      <main id="main" className="canvas">
         {children}
       </main>
     </>

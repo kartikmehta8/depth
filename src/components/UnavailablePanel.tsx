@@ -13,13 +13,8 @@ import type { ReactNode } from "react";
  */
 export function UnavailablePanel({ action }: { action: ReactNode }) {
   return (
-    <section className="flex max-w-xl flex-col gap-4 rounded-card border border-border bg-raised p-5">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Report unavailable
-      </h1>
-      <p>
-        Depth could not load this report. Nothing else is wrong with the page.
-      </p>
+    <section className="surface stack" role="alert">
+      <h1 className="page-title">Could not load this report.</h1>
       {action}
     </section>
   );

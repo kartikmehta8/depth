@@ -20,35 +20,33 @@ export default function HomePage() {
   const curl = `curl -sS "${siteUrl}/api/v1/depth?mint=${EXAMPLE_MINTS[0]?.mint ?? ""}&size_usd=1000&side=sell"`;
 
   return (
-    <PageShell>
-      <div className="flex max-w-3xl flex-col gap-8">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-          Exit cost and manipulation cost for long-tail Solana tokens.
+    <PageShell current="home">
+      <div className="home-column">
+        <h1 className="page-title">
+          What will this trade cost, and how cheap is it to fake the price?
         </h1>
+        <p className="subline">
+          Search a Solana mint. Read a signed depth report.
+        </p>
         <SearchForm examples={EXAMPLE_MINTS} />
-        <section
-          aria-labelledby="agents-heading"
-          className="flex flex-col gap-4"
-        >
-          <h2 id="agents-heading" className="text-lg font-medium">
+        <section aria-labelledby="agents-heading" className="stack">
+          <h2 id="agents-heading" className="section-title">
             For agents
           </h2>
           <p>
-            Paid calls are {formatUsd(priceUsd)} USDC on Solana. The browser
-            report is free and rate limited.
+            Paid calls are {formatUsd(priceUsd)} per call. The browser report is
+            free and rate limited.
           </p>
-          <div>
-            <h3 className="text-sm text-muted">curl</h3>
-            <pre className="mt-2 overflow-x-auto rounded-card border border-border bg-raised p-4 font-mono text-sm whitespace-pre-wrap break-all">
-              {curl}
-            </pre>
-          </div>
           <p>
             MCP URL:{" "}
             <a className="break-all underline" href={`${siteUrl}/api/mcp`}>
               {siteUrl}/api/mcp
             </a>
           </p>
+          <div>
+            <h3 className="faint">curl</h3>
+            <pre className="code-well">{curl}</pre>
+          </div>
           <p>
             Human docs live on{" "}
             <a className="underline" href="/docs">

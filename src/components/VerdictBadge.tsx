@@ -4,54 +4,60 @@
 
 import type { Verdict } from "@/lib/report/types";
 
-const VERDICT_LABEL: Record<Verdict, string> = {
-  ok: "OK",
+const VERDICT_WORD: Record<Verdict, string> = {
+  ok: "Ok",
   caution: "Caution",
   avoid: "Avoid",
 };
 
-const VERDICT_CLASS: Record<Verdict, string> = {
-  ok: "text-ok",
-  caution: "text-caution",
-  avoid: "text-avoid",
-};
-
 /**
- * Draws the small status icon beside the verdict word.
+ * Draws the outline icon beside the verdict word.
  *
  * @param props.verdict The verdict the icon matches.
- * @returns A decorative icon. The adjacent word is the accessible name.
+ * @returns A decorative icon. The word is the accessible name.
  */
 function VerdictIcon({ verdict }: { verdict: Verdict }) {
   if (verdict === "ok") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
         <path
-          fill="currentColor"
-          d="M9.2 16.6 4.8 12.2l1.4-1.4 3 3 8-8 1.4 1.4-9.4 9.4Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          d="m5 12 4 4 10-10"
         />
       </svg>
     );
   }
   if (verdict === "caution") {
     return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-        <path fill="currentColor" d="M11 4h2v10h-2V4Zm0 12h2v2h-2v-2Z" />
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
+        <path
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          d="M12 4 3 20h18L12 4Zm0 6v5m0 2v1"
+        />
       </svg>
     );
   }
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-      <path
-        fill="currentColor"
-        d="m12 4 8 14H4L12 4Zm-1 5v5h2V9h-2Zm0 6v2h2v-2h-2Z"
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4">
+      <circle
+        cx="12"
+        cy="12"
+        r="8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
       />
+      <path stroke="currentColor" strokeWidth="2" d="M8 12h8" />
     </svg>
   );
 }
 
 /**
- * Shows the report verdict as text plus an icon.
+ * Shows the report verdict as a word, an icon, and the pill pair.
  *
  * @param props.verdict The report verdict.
  * @returns The badge.
@@ -59,10 +65,11 @@ function VerdictIcon({ verdict }: { verdict: Verdict }) {
 export function VerdictBadge({ verdict }: { verdict: Verdict }) {
   return (
     <p
-      className={`inline-flex min-h-11 items-center gap-2 font-medium ${VERDICT_CLASS[verdict]}`}
+      className={`verdict verdict-${verdict}`}
+      aria-label={`Verdict: ${verdict}`}
     >
       <VerdictIcon verdict={verdict} />
-      <span>{VERDICT_LABEL[verdict]}</span>
+      <span>{VERDICT_WORD[verdict]}</span>
     </p>
   );
 }

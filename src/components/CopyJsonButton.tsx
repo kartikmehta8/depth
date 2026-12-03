@@ -1,22 +1,47 @@
 /**
- * @file Copies the report JSON. Client-only because the clipboard is.
+ * @file Copies text to the clipboard. Client-only because the clipboard is.
  */
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
- * Copies the report document to the clipboard.
+ * Copies a string and reports success or failure.
  *
- * @param props.json The report serialized on the server.
+ * @param props.json The text to copy. For the report, this is the JSON.
+ * @param props.label The idle accessible name.
+ * @param props.tone Filled pill, or quiet text for a second copy control.
  * @returns The copy button and its result.
  */
-export function CopyJsonButton({ json }: { json: string }) {
+export function CopyJsonButton({
+  json,
+  label = "Copy report JSON",
+  tone = "primary",
+}: {
+  json: string;
+  label?: string;
+  tone?: "primary" | "quiet";
+}) {
   const [message, setMessage] = useState<string | null>(null);
 
   /**
-   * Writes the JSON and reports success or failure in the button's status.
+   * Returns the button to its idle label after a successful copy.
+   */
+  useEffect(() => {
+    if (message !== "Copied") {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setMessage(null);
+    }, 2000);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [message]);
+
+  /**
+   * Writes the text and reports success or failure in a live region.
    */
   async function onCopy() {
     try {
@@ -34,20 +59,21 @@ export function CopyJsonButton({ json }: { json: string }) {
     void onCopy();
   }
 
+  const idle =
+    message === "Copied" || message === "Copy failed" ? message : label;
+
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex flex-col items-start">
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex min-h-11 items-center justify-center rounded-control border border-border px-4 font-medium"
+        className={tone === "quiet" ? "btn-quiet" : "btn-primary"}
       >
-        Copy JSON
+        {idle}
       </button>
-      {message === null ? null : (
-        <p role="status" className="text-sm text-muted">
-          {message}
-        </p>
-      )}
+      <p role="status" className="sr-only">
+        {message ?? ""}
+      </p>
     </div>
   );
 }

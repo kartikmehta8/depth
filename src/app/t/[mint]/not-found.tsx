@@ -12,10 +12,10 @@ import { StatusPanel } from "@/components/StatusPanel";
  */
 export default function ReportNotFound() {
   return (
-    <PageShell>
+    <PageShell current="report" showSearch>
       <StatusPanel
-        title="Token not found"
-        detail="That mint is a Solana address, and Depth has no token for it."
+        title="Mint not found"
+        detail="No token was found for this address."
       />
     </PageShell>
   );

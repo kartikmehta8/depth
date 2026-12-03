@@ -35,6 +35,12 @@ test("accepts size as an alias and stamps buy at 50000", async () => {
   }
   expect(result.report.query).toEqual({ sizeUsd: 50000, side: "buy" });
   expect(result.report.exitCostBps).toBe(186);
+  expect(
+    result.report.reasons.some((reason) => reason.message.includes("Selling")),
+  ).toBe(false);
+  expect(
+    result.report.reasons.some((reason) => reason.message.includes("Buying")),
+  ).toBe(true);
 });
 
 test("rejects conflicting size aliases, repeats, zero, and a bad side", async () => {

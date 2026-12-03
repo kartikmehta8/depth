@@ -4,7 +4,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MAX_MINT_INPUT_LENGTH, isSolanaMint } from "@/lib/mint";
@@ -12,17 +12,44 @@ import { MAX_MINT_INPUT_LENGTH, isSolanaMint } from "@/lib/mint";
 import type { ExampleMint } from "@/lib/example-mints";
 import type { ChangeEvent, FormEvent } from "react";
 
+const INVALID_MINT = "Enter a valid Solana mint address.";
+const OFFLINE = "You are offline. Connect and try again.";
+
 /**
  * Opens a report for a valid mint and explains a bad one in place.
  * Example chips are links, so they work with JavaScript off.
  *
- * @param props.examples The JUP, BONK, WIF, and JTO chips.
- * @returns The search form and the example chips.
+ * @param props.examples The JUP, BONK, WIF, and JTO chips. Omitted on the compact bar.
+ * @param props.variant Page stack, or the compact field in the top bar.
+ * @returns The search form and, on the page variant, the example chips.
  */
-export function SearchForm({ examples }: { examples: readonly ExampleMint[] }) {
+export function SearchForm({
+  examples = [],
+  variant = "page",
+}: {
+  examples?: readonly ExampleMint[];
+  variant?: "page" | "compact";
+}) {
   const router = useRouter();
+  const fieldRef = useRef<HTMLInputElement>(null);
   const [mint, setMint] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const fieldId = variant === "compact" ? "mint-bar" : "mint";
+  const errorId = `${fieldId}-error`;
+
+  /**
+   * Clears the offline notice when the browser reconnects.
+   */
+  useEffect(() => {
+    function onOnline() {
+      setError((current) => (current === OFFLINE ? null : current));
+    }
+    window.addEventListener("online", onOnline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+    };
+  }, []);
 
   /**
    * Trims the mint, then opens the report or shows the inline error.
@@ -31,16 +58,18 @@ export function SearchForm({ examples }: { examples: readonly ExampleMint[] }) {
    */
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (navigator.onLine === false) {
+      setError(OFFLINE);
+      return;
+    }
     const trimmed = mint.trim();
     if (!isSolanaMint(trimmed)) {
-      setError(
-        trimmed.length === 0
-          ? "Enter a mint address."
-          : "Enter a Solana mint address.",
-      );
+      setError(INVALID_MINT);
+      fieldRef.current?.focus();
       return;
     }
     setError(null);
+    setBusy(true);
     router.push(`/t/${trimmed}`);
   }
 
@@ -54,13 +83,25 @@ export function SearchForm({ examples }: { examples: readonly ExampleMint[] }) {
   }
 
   return (
-    <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate>
-      <div className="flex flex-col gap-2">
-        <label htmlFor="mint" className="font-medium">
-          Mint
+    <form
+      className={variant === "page" ? "home-search stack" : "top-search"}
+      onSubmit={onSubmit}
+      noValidate
+    >
+      <div
+        className={
+          variant === "page" ? "stack" : "flex min-w-0 items-center gap-2"
+        }
+      >
+        <label
+          htmlFor={fieldId}
+          className={variant === "page" ? "font-medium" : "sr-only"}
+        >
+          Mint address
         </label>
         <input
-          id="mint"
+          ref={fieldRef}
+          id={fieldId}
           name="mint"
           value={mint}
           maxLength={MAX_MINT_INPUT_LENGTH}
@@ -68,46 +109,52 @@ export function SearchForm({ examples }: { examples: readonly ExampleMint[] }) {
           autoCorrect="off"
           spellCheck={false}
           aria-invalid={error === null ? undefined : true}
-          aria-describedby={error === null ? undefined : "mint-error"}
+          aria-describedby={error === null ? undefined : errorId}
           onChange={onMintChange}
-          className="min-h-11 w-full rounded-control border border-border bg-raised px-3 font-mono text-base"
-          placeholder="Solana mint address"
+          className={
+            variant === "page"
+              ? "field field-mono"
+              : "field field-mono min-w-0 flex-1"
+          }
+          placeholder="Paste a mint address"
         />
-        {error === null ? null : (
-          <p id="mint-error" role="alert" className="text-avoid">
-            {error}
-          </p>
-        )}
-      </div>
-      <button
-        type="submit"
-        className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-ink sm:w-fit"
-      >
-        Open report
-      </button>
-      <div>
-        <p id="example-mints" className="text-sm text-muted">
-          Examples
-        </p>
-        <ul
-          aria-labelledby="example-mints"
-          className="mt-2 flex flex-wrap gap-2"
+        <button
+          type="submit"
+          className="btn-primary"
+          aria-busy={busy}
+          disabled={busy}
         >
-          {examples.map((example) => (
-            <li key={example.mint}>
-              <a
-                href={`/t/${example.mint}`}
-                className="inline-flex min-h-11 items-center rounded-control border border-border px-3 font-mono"
-              >
-                {example.symbol}
-              </a>
-            </li>
-          ))}
-        </ul>
+          {busy ? "Searching" : "Search"}
+        </button>
       </div>
-      <noscript>
-        <p>JavaScript is off. Use an example chip, or open /t/ and the mint.</p>
-      </noscript>
+      {error === null ? null : (
+        <p id={errorId} role="alert" className="alert">
+          {error}
+        </p>
+      )}
+      {variant === "page" ? (
+        <div>
+          <p id="example-mints" className="faint">
+            Try an example
+          </p>
+          <ul
+            aria-labelledby="example-mints"
+            className="mt-2 flex flex-wrap gap-2"
+          >
+            {examples.map((example) => (
+              <li key={example.mint}>
+                <a
+                  href={`/t/${example.mint}`}
+                  className="chip"
+                  aria-label={`Open report for ${example.symbol}`}
+                >
+                  {example.symbol}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </form>
   );
 }

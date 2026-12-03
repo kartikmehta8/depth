@@ -153,6 +153,23 @@ function costAtSize(curve: DepthReport["exitCurve"], sizeUsd: number): number {
 }
 
 /**
+ * Rewrites Selling or Buying so the sentence matches the requested side.
+ *
+ * @param message The fixture sentence.
+ * @param side The side on this report.
+ * @returns The sentence with the matching verb.
+ */
+function alignTradeVerb(message: string, side: TradeSide): string {
+  const capitalized = side === "buy" ? "Buying" : "Selling";
+  const lower = side === "buy" ? "buying" : "selling";
+  return message
+    .replace(/\bSelling\b/g, capitalized)
+    .replace(/\bBuying\b/g, capitalized)
+    .replace(/\bselling\b/g, lower)
+    .replace(/\bbuying\b/g, lower);
+}
+
+/**
  * Copies a fixture and stamps the query the page was asked for.
  *
  * @param template The catalog report.
@@ -171,7 +188,10 @@ function withQuery(
     exitCostBps: costAtSize(template.exitCurve, sizeUsd),
     token: { ...template.token },
     pools: template.pools.map((entry) => ({ ...entry })),
-    reasons: template.reasons.map((entry) => ({ ...entry })),
+    reasons: template.reasons.map((entry) => ({
+      ...entry,
+      message: alignTradeVerb(entry.message, side),
+    })),
     exitCurve: template.exitCurve.map((entry) => ({ ...entry })),
     attestation: { ...template.attestation },
   };

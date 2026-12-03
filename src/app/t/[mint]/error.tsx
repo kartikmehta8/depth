@@ -29,15 +29,11 @@ export default function ReportError({
   }
 
   return (
-    <PageShell>
+    <PageShell current="report" showSearch>
       <UnavailablePanel
         action={
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-ink sm:w-fit"
-          >
-            Try again
+          <button type="button" onClick={onRetry} className="btn-primary">
+            Retry
           </button>
         }
       />

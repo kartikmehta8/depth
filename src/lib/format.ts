@@ -175,21 +175,29 @@ export function formatOptionalPercent(value: number | null): string {
 }
 
 /**
- * Prints an ISO timestamp in UTC.
+ * Prints an ISO timestamp with Intl in the requested locale.
+ * The clock stays in UTC so the instant does not shift with the server zone.
  *
  * @param value The timestamp string.
- * @returns "YYYY-MM-DD HH:mm UTC", or the original text when it is not a date.
+ * @param locale A BCP 47 tag. Defaults to en-US.
+ * @returns A locale date and time, or the original text when it is not a date.
  */
-export function formatTimestamp(value: string): string {
+export function formatTimestamp(value: string, locale = "en-US"): string {
   const parsed = Date.parse(value);
   if (Number.isNaN(parsed)) {
     return value;
   }
-  const date = new Date(parsed);
-  const year = date.getUTCFullYear();
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(date.getUTCDate()).padStart(2, "0");
-  const hour = String(date.getUTCHours()).padStart(2, "0");
-  const minute = String(date.getUTCMinutes()).padStart(2, "0");
-  return `${year}-${month}-${day} ${hour}:${minute} UTC`;
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "UTC",
+    }).format(new Date(parsed));
+  } catch {
+    return new Intl.DateTimeFormat("en-US", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone: "UTC",
+    }).format(new Date(parsed));
+  }
 }

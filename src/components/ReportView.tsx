@@ -12,102 +12,153 @@ import { StatTile } from "@/components/StatTile";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import {
   formatBpsAsPercent,
+  formatConfidence,
   formatOptionalPercent,
   formatPriceUsd,
   formatRatio,
   formatTimestamp,
-  formatUsd,
   formatUsdCompact,
-  formatConfidence,
 } from "@/lib/format";
 
 import type { DepthReport } from "@/lib/report/types";
+
+/**
+ * Splits a trailing percent so the unit can sit in the small suffix.
+ *
+ * @param formatted A figure that may end in %.
+ * @returns The number and the optional unit.
+ */
+function splitPercent(formatted: string): { figure: string; unit?: string } {
+  if (formatted.endsWith("%")) {
+    return { figure: formatted.slice(0, -1), unit: "%" };
+  }
+  return { figure: formatted };
+}
+
+/**
+ * Shortens a mint in the middle. The title attribute keeps the full value.
+ *
+ * @param value The full mint.
+ * @returns A shortened label.
+ */
+function midTruncate(value: string): string {
+  if (value.length <= 18) {
+    return value;
+  }
+  return `${value.slice(0, 8)}...${value.slice(-8)}`;
+}
 
 /**
  * Renders one report: verdict, costs, curve, reasons, pools, and attestation.
  * Symbol, venue, and reason text are printed as text.
  *
  * @param props.report The report to show.
+ * @param props.locale The viewer's language tag for the generated time.
  * @returns The report sections.
  */
-export function ReportView({ report }: { report: DepthReport }) {
+export function ReportView({
+  report,
+  locale = "en-US",
+}: {
+  report: DepthReport;
+  locale?: string;
+}) {
   const sideLabel = report.query.side === "buy" ? "Buy" : "Sell";
+  const exit = splitPercent(formatBpsAsPercent(report.exitCostBps));
+  const confidence = splitPercent(formatConfidence(report.confidence));
   const json = JSON.stringify(report, null, 2);
+  const announcement = `Report ready. Verdict ${report.verdict}. Exit cost ${formatBpsAsPercent(report.exitCostBps)} for ${formatUsdCompact(report.query.sizeUsd)} ${report.query.side}.`;
 
   return (
-    <article className="flex flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <p className="text-sm text-muted">
-          {sideLabel} {formatUsd(report.query.sizeUsd)} ·{" "}
-          {formatTimestamp(report.generatedAt)}
-        </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <h1 className="break-words text-3xl font-semibold tracking-tight sm:text-4xl">
-            {report.token.symbol}
-          </h1>
-          <VerdictBadge verdict={report.verdict} />
+    <article className="stack">
+      <p className="sr-only" role="status">
+        {announcement}
+      </p>
+      <header className="stack">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="stack">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 tabIndex={-1} className="report-title break-words">
+                {report.token.symbol}
+              </h1>
+              <VerdictBadge verdict={report.verdict} />
+            </div>
+            <p className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-sm" title={report.token.mint}>
+                {midTruncate(report.token.mint)}
+              </span>
+              <CopyJsonButton
+                json={report.token.mint}
+                label="Copy mint"
+                tone="quiet"
+              />
+            </p>
+          </div>
+          <div className="stack items-start">
+            <p className="meta">
+              Generated {formatTimestamp(report.generatedAt, locale)}
+            </p>
+            <CopyJsonButton json={json} />
+            <p className="faint">Pool and price data from CoinGecko.</p>
+          </div>
         </div>
-        <p className="break-all font-mono text-sm text-muted">
-          {report.token.mint}
+        <p className="meta">
+          {sideLabel} {formatUsdCompact(report.query.sizeUsd)}
+          {report.isApproximate ? ". Approximate pool model" : ""}
         </p>
-        <dl className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          <div>
-            <dt className="text-muted">Price</dt>
-            <dd className="font-mono">{formatPriceUsd(report.priceUsd)}</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Liquidity</dt>
-            <dd className="font-mono">
-              {formatUsdCompact(report.totalLiquidityUsd)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted">Price dispersion</dt>
-            <dd className="font-mono">
-              {formatOptionalPercent(report.priceDispersionPct)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted">Organic volume</dt>
-            <dd className="font-mono">
-              {formatRatio(report.organicVolumeRatio)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted">Top 10 holders</dt>
-            <dd className="font-mono">
-              {formatOptionalPercent(report.top10HolderPct)}
-            </dd>
-          </div>
-        </dl>
-        {report.isApproximate ? (
-          <p className="text-sm text-muted">
-            Some pools were approximated or excluded.
-          </p>
-        ) : null}
+        <p className="faint">
+          Price {formatPriceUsd(report.priceUsd)}
+          {" · "}
+          Liquidity {formatUsdCompact(report.totalLiquidityUsd)}
+          {" · "}
+          Dispersion {formatOptionalPercent(report.priceDispersionPct)}
+          {" · "}
+          Organic volume{" "}
+          {report.organicVolumeRatio === null
+            ? "-"
+            : formatRatio(report.organicVolumeRatio)}
+          {" · "}
+          Top 10 holders{" "}
+          {report.top10HolderPct === null
+            ? "-"
+            : formatOptionalPercent(report.top10HolderPct)}
+        </p>
       </header>
+      <nav className="jumps" aria-label="On this page">
+        <a href="#costs">Costs</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#pools">Pools</a>
+        <a href="#attestation">Attestation</a>
+      </nav>
       <SizeSideForm sizeUsd={report.query.sizeUsd} side={report.query.side} />
-      <div className="grid gap-3 md:grid-cols-3">
-        <StatTile
-          label={`Exit cost at ${formatUsd(report.query.sizeUsd)}`}
-          value={formatBpsAsPercent(report.exitCostBps)}
-          detail={`${sideLabel} side`}
+      <section id="costs" aria-labelledby="costs-heading" className="stack">
+        <h2 id="costs-heading" className="sr-only">
+          Costs
+        </h2>
+        <dl className="kpi-strip">
+          <StatTile label="Exit cost" value={exit.figure} unit={exit.unit} />
+          <StatTile
+            label="Manipulation cost"
+            value={formatUsdCompact(report.manipulationCostUsd)}
+            unit="USD"
+          />
+          <StatTile
+            label="Confidence"
+            value={confidence.figure}
+            unit={confidence.unit}
+          />
+        </dl>
+      </section>
+      <div className="split">
+        <ExitCurveChart
+          curve={report.exitCurve}
+          sizeUsd={report.query.sizeUsd}
+          selectedCost={formatBpsAsPercent(report.exitCostBps)}
         />
-        <StatTile
-          label="Manipulation cost"
-          value={formatUsdCompact(report.manipulationCostUsd)}
-          detail="USD to move the price"
-        />
-        <StatTile
-          label="Confidence"
-          value={formatConfidence(report.confidence)}
-        />
+        <ReasonList reasons={report.reasons} />
       </div>
-      <ExitCurveChart curve={report.exitCurve} />
-      <ReasonList reasons={report.reasons} />
       <PoolList pools={report.pools} />
       <AttestationDetails attestation={report.attestation} />
-      <CopyJsonButton json={json} />
     </article>
   );
 }

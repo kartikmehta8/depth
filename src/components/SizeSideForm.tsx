@@ -10,55 +10,71 @@ import type { TradeSide } from "@/lib/report/types";
  *
  * @param props.sizeUsd The size currently shown.
  * @param props.side The side currently shown.
+ * @param props.error A query rejection, shown under the fields.
  * @returns The controls.
  */
 export function SizeSideForm({
   sizeUsd,
   side,
+  error,
 }: {
   sizeUsd: number;
   side: TradeSide;
+  error?: string;
 }) {
   return (
-    <form
-      method="get"
-      className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end"
-    >
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <label htmlFor="size" className="font-medium">
-          Size in USD
-        </label>
-        <input
-          id="size"
-          name="size"
-          type="number"
-          inputMode="decimal"
-          min={0}
-          step="any"
-          defaultValue={sizeUsd}
-          className="min-h-11 w-full rounded-control border border-border bg-raised px-3 font-mono"
-        />
+    <form method="get" className="query-form">
+      <div className="query-row">
+        <div className="grow stack">
+          <label htmlFor="size" className="font-medium">
+            Size in USD
+          </label>
+          <div className="size-field">
+            <span className="sounding-tick" aria-hidden="true" />
+            <input
+              id="size"
+              name="size"
+              type="number"
+              inputMode="decimal"
+              min={0}
+              max={1000000}
+              step="any"
+              defaultValue={sizeUsd}
+            />
+          </div>
+        </div>
+        <fieldset className="side-field">
+          <legend className="font-medium">Side</legend>
+          <div className="segment">
+            <label>
+              <input
+                type="radio"
+                name="side"
+                value="buy"
+                defaultChecked={side === "buy"}
+              />
+              <span>Buy</span>
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="side"
+                value="sell"
+                defaultChecked={side === "sell"}
+              />
+              <span>Sell</span>
+            </label>
+          </div>
+        </fieldset>
+        <button type="submit" className="btn-primary query-submit">
+          Update
+        </button>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <label htmlFor="side" className="font-medium">
-          Side
-        </label>
-        <select
-          id="side"
-          name="side"
-          defaultValue={side}
-          className="min-h-11 w-full rounded-control border border-border bg-raised px-3"
-        >
-          <option value="sell">Sell</option>
-          <option value="buy">Buy</option>
-        </select>
-      </div>
-      <button
-        type="submit"
-        className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-ink"
-      >
-        Update report
-      </button>
+      {error === undefined ? null : (
+        <p role="alert" className="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

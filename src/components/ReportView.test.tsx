@@ -14,6 +14,8 @@ import ReportError from "@/app/t/[mint]/error";
 import { EDGE_MINTS } from "@/lib/example-mints";
 import { loadReportPage } from "@/lib/report/adapter";
 
+const { push } = vi.hoisted(() => ({ push: vi.fn() }));
+
 vi.mock("next/link", () => ({
   default: ({
     href,
@@ -22,6 +24,10 @@ vi.mock("next/link", () => ({
     href: string;
     children: React.ReactNode;
   }) => <a href={href}>{children}</a>,
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push }),
 }));
 
 test("renders a script symbol as text", async () => {
@@ -57,8 +63,8 @@ test("shows the queried size and side in a GET form", () => {
     ).value,
   ).toBe("50000");
   expect(
-    (screen.getByRole("combobox", { name: "Side" }) as HTMLSelectElement).value,
-  ).toBe("buy");
+    (screen.getByRole("radio", { name: "Buy" }) as HTMLInputElement).checked,
+  ).toBe(true);
 });
 
 test("names the copy button and copies the JSON", async () => {
@@ -69,7 +75,7 @@ test("names the copy button and copies the JSON", async () => {
   });
   render(<CopyJsonButton json='{"ok":true}' />);
 
-  fireEvent.click(screen.getByRole("button", { name: "Copy JSON" }));
+  fireEvent.click(screen.getByRole("button", { name: "Copy report JSON" }));
 
   expect(writeText).toHaveBeenCalledWith('{"ok":true}');
   expect(await screen.findByRole("status")).toBeTruthy();
@@ -86,7 +92,7 @@ test("hides the upstream error and offers a retry", () => {
 
   expect(document.body.textContent).not.toContain("CoinGecko");
   expect(document.body.textContent).not.toContain("secret");
-  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
   expect(reset).toHaveBeenCalledOnce();
 });
 
@@ -126,10 +132,12 @@ test("gives every button, input, and select an accessible name", async () => {
             container.querySelector(`label[for="${CSS.escape(control.id)}"]`)
               ?.textContent ?? ""
           ).trim();
+    const fromParent = control.closest("label")?.textContent?.trim() ?? "";
     const name =
       ariaLabel ||
       fromLabelledBy ||
       fromLabel ||
+      fromParent ||
       (control.textContent ?? "").trim();
     expect(name.length, control.outerHTML).toBeGreaterThan(0);
   }

@@ -23,13 +23,13 @@ beforeEach(() => {
 test("shows an inline error and does not navigate for an invalid mint", () => {
   render(<SearchForm examples={EXAMPLE_MINTS} />);
 
-  fireEvent.change(screen.getByRole("textbox", { name: "Mint" }), {
+  fireEvent.change(screen.getByRole("textbox", { name: "Mint address" }), {
     target: { value: "not a mint" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Open report" }));
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
   expect(screen.getByRole("alert").textContent).toBe(
-    "Enter a Solana mint address.",
+    "Enter a valid Solana mint address.",
   );
   expect(push).not.toHaveBeenCalled();
 });
@@ -38,10 +38,10 @@ test("trims spaces and a trailing newline before opening the report", () => {
   const mint = EXAMPLE_MINTS[0]?.mint ?? "";
   render(<SearchForm examples={EXAMPLE_MINTS} />);
 
-  fireEvent.change(screen.getByRole("textbox", { name: "Mint" }), {
+  fireEvent.change(screen.getByRole("textbox", { name: "Mint address" }), {
     target: { value: `  ${mint}\n` },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Open report" }));
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
   expect(push).toHaveBeenCalledWith(`/t/${mint}`);
   expect(screen.queryByRole("alert")).toBeNull();
@@ -50,7 +50,9 @@ test("trims spaces and a trailing newline before opening the report", () => {
 test("asks for a mint when the field is blank", () => {
   render(<SearchForm examples={EXAMPLE_MINTS} />);
 
-  fireEvent.click(screen.getByRole("button", { name: "Open report" }));
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
-  expect(screen.getByRole("alert").textContent).toBe("Enter a mint address.");
+  expect(screen.getByRole("alert").textContent).toBe(
+    "Enter a valid Solana mint address.",
+  );
 });

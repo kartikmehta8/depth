@@ -4,10 +4,12 @@
 
 import type { Metadata } from "next";
 
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { PageShell } from "@/components/SiteChrome";
 import { ReportView } from "@/components/ReportView";
+import { SizeSideForm } from "@/components/SizeSideForm";
 import { StatusPanel } from "@/components/StatusPanel";
 import { UnavailablePanel } from "@/components/UnavailablePanel";
 import { loadReportPage } from "@/lib/report/adapter";
@@ -20,7 +22,7 @@ type ReportPageProps = {
 };
 
 export const metadata: Metadata = {
-  title: "Report",
+  title: { absolute: "Depth report" },
   description:
     "Exit cost, manipulation cost, and trust signals for a Solana token.",
   openGraph: {
@@ -29,6 +31,20 @@ export const metadata: Metadata = {
       "Exit cost, manipulation cost, and trust signals for a Solana token.",
   },
 };
+
+/**
+ * Picks a language tag from Accept-Language, or en-US.
+ *
+ * @param header The raw Accept-Language value.
+ * @returns A locale Intl can use.
+ */
+function requestLocale(header: string | null): string {
+  const tag = header?.split(",")[0]?.split(";")[0]?.trim() ?? "";
+  if (!/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(tag)) {
+    return "en-US";
+  }
+  return tag;
+}
 
 /**
  * Renders the report, or the empty, invalid, rate-limit, and upstream states.
@@ -47,20 +63,19 @@ export default async function ReportPage({
   const { mint } = await params;
   const query = await searchParams;
   const result = await loadReportPage({ mint, searchParams: query });
+  const locale = requestLocale((await headers()).get("accept-language"));
+  const retryHref = `/t/${encodeURIComponent(mint)}`;
 
   if (result.status === 404) {
     notFound();
   }
   if (result.status === 503) {
     return (
-      <PageShell>
+      <PageShell current="report" showSearch>
         <UnavailablePanel
           action={
-            <a
-              href={`/t/${encodeURIComponent(mint)}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-control bg-accent px-4 font-medium text-ink sm:w-fit"
-            >
-              Try again
+            <a className="btn-primary" href={retryHref}>
+              Retry
             </a>
           }
         />
@@ -69,21 +84,34 @@ export default async function ReportPage({
   }
 
   return (
-    <PageShell>
-      {result.status === 200 ? <ReportView report={result.report} /> : null}
+    <PageShell current="report" showSearch>
+      {result.status === 200 ? (
+        <ReportView report={result.report} locale={locale} />
+      ) : null}
       {result.status === 400 ? (
-        <StatusPanel title="That query is not valid" detail={result.detail} />
+        <div className="stack">
+          <h1 className="report-title break-all" title={mint}>
+            {mint}
+          </h1>
+          <SizeSideForm sizeUsd={1000} side="sell" error={result.detail} />
+        </div>
       ) : null}
       {result.status === 422 ? (
-        <StatusPanel
-          title="No usable pools"
-          detail="Depth cannot price an exit or a manipulation for this mint. There is no pool it can use."
-        />
+        <div className="stack">
+          <p className="break-all font-mono text-sm" title={mint}>
+            {mint}
+          </p>
+          <StatusPanel
+            title="No usable pools"
+            detail="No included pool passed the reserve and price filters."
+          />
+        </div>
       ) : null}
       {result.status === 429 ? (
         <StatusPanel
-          title="Slow down"
-          detail={`The free report limit is 20 per minute. Try again in ${result.retryAfterSec} seconds.`}
+          title={`Too many reports just now. Try again in ${result.retryAfterSec} seconds.`}
+          action={{ href: retryHref, label: "Retry" }}
+          alert
         />
       ) : null}
     </PageShell>

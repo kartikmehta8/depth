@@ -41,8 +41,15 @@ test("formats confidence from a fraction or a percent", () => {
   expect(formatConfidence(Number.NaN)).toBe("n/a");
 });
 
-test("formats timestamps in UTC and leaves junk text alone", () => {
-  expect(formatTimestamp("2026-12-03T18:00:00.000Z")).toBe(
+test("formats timestamps with Intl and leaves junk text alone", () => {
+  const expected = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC",
+  }).format(new Date("2026-12-03T18:00:00.000Z"));
+
+  expect(formatTimestamp("2026-12-03T18:00:00.000Z")).toBe(expected);
+  expect(formatTimestamp("2026-12-03T18:00:00.000Z")).not.toBe(
     "2026-12-03 18:00 UTC",
   );
   expect(formatTimestamp("not-a-date")).toBe("not-a-date");

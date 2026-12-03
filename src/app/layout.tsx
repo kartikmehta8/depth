@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     default: "Depth",
     template: "%s · Depth",
   },
-  description: "Exit cost and manipulation cost for long-tail Solana tokens.",
+  description: "Search a Solana mint. Read a signed depth report.",
   openGraph: {
     title: "Depth",
-    description: "Exit cost and manipulation cost for long-tail Solana tokens.",
+    description: "Search a Solana mint. Read a signed depth report.",
     type: "website",
   },
 };
