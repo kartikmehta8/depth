@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": "solana_DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+    "type": "token",
+    "attributes": {
+      "address": "DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+      "name": "Retarded Super Inu",
+      "symbol": "RSI",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/r2owak10i6nm5w2wujj8p1lbx4tx",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/19gzfdion8nwaumtop22quthce37",
+        "small": "https://assets.geckoterminal.com/o5hnlg7dm7xivp1jvqv90pve35k1",
+        "large": "https://assets.geckoterminal.com/r2owak10i6nm5w2wujj8p1lbx4tx"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "mark_k/status/2127389728328515841",
+      "description": null,
+      "gt_score": 54.12987012987013,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 64,
+        "creation": 0,
+        "info": 40,
+        "holders": 62.5
+      },
+      "gt_verified": false,
+      "categories": [
+        "Inu"
+      ],
+      "gt_category_ids": [
+        "inu"
+      ],
+      "holders": {
+        "count": 7,
+        "distribution_percentage": {
+          "top_10": "99.9999",
+          "11_20": null,
+          "21_40": null,
+          "rest": "0.0001"
+        },
+        "last_updated": "2026-12-03T18:54:08Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "3Lt8XYonmubxtAfnHv9GgcgT7xAtHz4wrkaL1WswR3gD",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100,
+        "completed": true,
+        "completed_at": "2026-12-03T03:56:19.000Z",
+        "migrated_destination_pool_address": "2Lk3iSChCutLdW9p4cguDnDX6vddjWFpn8YNLduW3BnK"
+      }
+    }
+  }
+}

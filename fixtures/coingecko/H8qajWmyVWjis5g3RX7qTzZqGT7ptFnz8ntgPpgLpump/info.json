@@ -1,0 +1,62 @@
+{
+  "data": {
+    "id": "solana_H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+    "type": "token",
+    "attributes": {
+      "address": "H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+      "name": "Pending Ink",
+      "symbol": "PENDINK",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/y0oiphe8op911y9jq5u0jyb39i19",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/w0qti46d8xqi6fs86nr9p6k72qe5",
+        "small": "https://assets.geckoterminal.com/pkigpgfap94nsetgrqa64pseripd",
+        "large": "https://assets.geckoterminal.com/y0oiphe8op911y9jq5u0jyb39i19"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [
+        "https://pendink.xyz"
+      ],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "description": "One pen hovering over a blank page. One red folder doing all the dramatic work. Pending Ink turns the pause before a signature into a desk-sized meme. $PENDINK",
+      "gt_score": 20.83116883116883,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 64,
+        "creation": 0,
+        "info": 40,
+        "holders": 32.5
+      },
+      "gt_verified": false,
+      "categories": [],
+      "gt_category_ids": [],
+      "holders": {
+        "count": 53,
+        "distribution_percentage": {
+          "top_10": "99.4965",
+          "11_20": "0.0584",
+          "21_40": "0.013",
+          "rest": "0.4321"
+        },
+        "last_updated": "2026-12-03T18:52:57Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "Dyms1GuEHiddcYdXDGg7kC7FCfHkeq8hwZZF1ACamBr",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100,
+        "completed": true,
+        "completed_at": "2026-12-03T08:40:48.000Z",
+        "migrated_destination_pool_address": "BpKmRtLnAgkDfgXaYZBU31rCBiJcJp799MfQZxvN5Yn3"
+      }
+    }
+  }
+}

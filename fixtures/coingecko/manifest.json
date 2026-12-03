@@ -1,0 +1,145 @@
+{
+  "note": "Collapsed tokens are recorded after the collapse, so this eval checks post-collapse state, not prediction.",
+  "tokens": [
+    {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:37:00.946Z"
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "symbol": "$WIF",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "symbol": "JTO",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "symbol": "PYTH",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "symbol": "RAY",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "symbol": "ORCA",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "symbol": "W",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "symbol": "POPCAT",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "symbol": "RENDER",
+      "label": "established",
+      "reason": "Established Solana token in the eval set.",
+      "recordedAt": "2026-12-03T18:38:23.996Z"
+    },
+    {
+      "mint": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
+      "symbol": "Jellykit",
+      "label": "collapsed",
+      "reason": "Dropped 88.6% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "BWabxsjy6CuB27AQ5F877XXnZjb2q6fwttMhezWjpump",
+      "symbol": "S-CLAUDIA",
+      "label": "collapsed",
+      "reason": "Dropped 100.0% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "HU4p5DG7Mh2f5YNr368SziociRYec5vQcDJNWFfopump",
+      "symbol": "BUFFETT",
+      "label": "collapsed",
+      "reason": "Dropped 99.9% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "7u5N2a6aRjL3EpmvFp5LL7dNBHqeC6EAhZ6MMsUspump",
+      "symbol": "CatBoy",
+      "label": "collapsed",
+      "reason": "Dropped 99.9% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+      "symbol": "PENDINK",
+      "label": "collapsed",
+      "reason": "Dropped 97.9% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+      "symbol": "RSI",
+      "label": "collapsed",
+      "reason": "Dropped 98.4% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "F8NCMc3HxCu3kfKCA73n3R9tRnuFTNYxnZtZuTXdpump",
+      "symbol": "ABR",
+      "label": "collapsed",
+      "reason": "Dropped 100.0% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+      "symbol": "Epstein Files",
+      "label": "collapsed",
+      "reason": "Dropped 99.2% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+      "symbol": "GOTF",
+      "label": "collapsed",
+      "reason": "Dropped 96.2% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    },
+    {
+      "mint": "3teWkCgy2JN8FsNmCZJq22nSqpLZPRS9YyhX4Evxpump",
+      "symbol": "Suki",
+      "label": "collapsed",
+      "reason": "Dropped 99.1% from the highest hourly high to the latest close.",
+      "recordedAt": "2026-12-03T18:50:33.644Z"
+    }
+  ]
+}

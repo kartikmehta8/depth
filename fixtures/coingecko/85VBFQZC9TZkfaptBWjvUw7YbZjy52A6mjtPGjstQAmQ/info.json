@@ -1,0 +1,57 @@
+{
+  "data": {
+    "id": "solana_85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+    "type": "token",
+    "attributes": {
+      "address": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "name": "Wormhole Token",
+      "symbol": "W",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/35087/large/W_Token_%283%29.png?1758122686",
+      "image": {
+        "thumb": "https://coin-images.coingecko.com/coins/images/35087/thumb/W_Token_%283%29.png?1758122686",
+        "small": "https://coin-images.coingecko.com/coins/images/35087/small/W_Token_%283%29.png?1758122686",
+        "large": "https://coin-images.coingecko.com/coins/images/35087/large/W_Token_%283%29.png?1758122686"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": "wormhole",
+      "websites": [
+        "https://wormhole.com",
+        "https://docs.wormhole.com/wormhole"
+      ],
+      "discord_url": "https://discord.com/invite/wormholecrypto",
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": "wormholecrypto",
+      "twitter_handle": "wormhole",
+      "description": "Wormhole is a cross-chain messaging protocol that enables secure transfers of data or tokens across different blockchain networks. It supports a variety of applications, including DeFi, NFTs, and governance, by allowing data to be moved between blockchains efficiently and securely. Wormhole employs multiple verification methods to ensure the integrity and validity of the data transmitted through its network. ",
+      "gt_score": 73.19480519480518,
+      "gt_score_details": {
+        "pool": 77.143,
+        "transaction": 48,
+        "creation": 100,
+        "info": 100,
+        "holders": 75
+      },
+      "gt_verified": true,
+      "categories": [],
+      "gt_category_ids": [],
+      "holders": {
+        "count": 100005,
+        "distribution_percentage": {
+          "top_10": "35.0437",
+          "11_20": "7.7062",
+          "21_40": "12.4967",
+          "rest": "44.7534"
+        },
+        "last_updated": "2026-12-03T18:38:12Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "7kJKF7XfhknEANJ93oUPJzYeswdGFkL86B6TPuQY8kFp",
+      "developer_holding_percentage": "0.0"
+    }
+  }
+}

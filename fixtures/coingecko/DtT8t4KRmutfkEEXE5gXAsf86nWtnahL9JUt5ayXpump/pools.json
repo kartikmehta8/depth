@@ -1,0 +1,242 @@
+{
+  "data": [
+    {
+      "id": "solana_2Lk3iSChCutLdW9p4cguDnDX6vddjWFpn8YNLduW3BnK",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000001303307428",
+        "base_token_price_native_currency": "0.0000000454601280462116",
+        "quote_token_price_usd": "67.251424222918396094495134725861177625686344476",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000004546012805",
+        "quote_token_price_base_token": "21997298.3574413",
+        "address": "2Lk3iSChCutLdW9p4cguDnDX6vddjWFpn8YNLduW3BnK",
+        "name": "RSI / SOL",
+        "pool_created_at": "2026-12-03T03:56:19Z",
+        "token_price_usd": "0.000001303307428",
+        "fdv_usd": "1257.4170298774",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "-95.71"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 40099,
+            "sells": 41971,
+            "buyers": 223,
+            "sellers": 2257,
+            "unique_traders": 2266
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "128393.33450151"
+        },
+        "reserve_in_usd": "2997.1044"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HKCQVG5jnbdAsZVy6aaqz6dwDWHRBWabroPpgpvqCyZm",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00002877641333",
+        "base_token_price_native_currency": "0.000000115228284123191",
+        "quote_token_price_usd": "71.25869960765725727604023948483636096303645231",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000001152282841",
+        "quote_token_price_base_token": "8678424.81218323",
+        "address": "HKCQVG5jnbdAsZVy6aaqz6dwDWHRBWabroPpgpvqCyZm",
+        "name": "RSI / SOL",
+        "pool_created_at": "2026-12-03T03:53:46Z",
+        "token_price_usd": "0.00002877641333",
+        "fdv_usd": "27763.1749827892",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "409.15"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 285,
+            "sells": 185,
+            "buyers": 149,
+            "sellers": 41,
+            "unique_traders": 157
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "11921.5563573474"
+        },
+        "reserve_in_usd": "0.0"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    },
+    {
+      "id": "solana_DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+      "type": "token",
+      "attributes": {
+        "address": "DtT8t4KRmutfkEEXE5gXAsf86nWtnahL9JUt5ayXpump",
+        "name": "Retarded Super Inu",
+        "symbol": "RSI",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/r2owak10i6nm5w2wujj8p1lbx4tx",
+        "coingecko_coin_id": null
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "pump-fun",
+      "type": "dex",
+      "attributes": {
+        "name": "Pump.fun"
+      }
+    }
+  ]
+}

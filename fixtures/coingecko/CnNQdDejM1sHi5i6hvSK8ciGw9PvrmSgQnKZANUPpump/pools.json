@@ -1,0 +1,242 @@
+{
+  "data": [
+    {
+      "id": "solana_FmqxfJ7kW6qUmyAj5JL6C9VgRBJhrnVvWfRS3q41wWDH",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.09803779429",
+        "base_token_price_native_currency": "0.00146496681323949",
+        "quote_token_price_usd": "67.189011234888771309046761738404229857095103363",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.001464966813",
+        "quote_token_price_base_token": "682.609319858",
+        "address": "FmqxfJ7kW6qUmyAj5JL6C9VgRBJhrnVvWfRS3q41wWDH",
+        "name": "GOTF / SOL",
+        "pool_created_at": "2026-12-02T15:16:56Z",
+        "token_price_usd": "0.09803779429",
+        "fdv_usd": "98037745.482069",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0.09",
+          "m15": "0.152",
+          "m30": "1.636",
+          "h1": "0.25",
+          "h6": "19.34",
+          "h24": "-96.15"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 223,
+            "sells": 70,
+            "buyers": 149,
+            "sellers": 35,
+            "unique_traders": 177
+          },
+          "m15": {
+            "buys": 703,
+            "sells": 220,
+            "buyers": 449,
+            "sellers": 98,
+            "unique_traders": 537
+          },
+          "m30": {
+            "buys": 1423,
+            "sells": 445,
+            "buyers": 899,
+            "sellers": 188,
+            "unique_traders": 1077
+          },
+          "h1": {
+            "buys": 2863,
+            "sells": 895,
+            "buyers": 1799,
+            "sellers": 368,
+            "unique_traders": 2157
+          },
+          "h6": {
+            "buys": 17247,
+            "sells": 5389,
+            "buyers": 2268,
+            "sellers": 845,
+            "unique_traders": 2348
+          },
+          "h24": {
+            "buys": 54179,
+            "sells": 16936,
+            "buyers": 2358,
+            "sellers": 2110,
+            "unique_traders": 2360
+          }
+        },
+        "volume_usd": {
+          "m5": "910.3436474766",
+          "m15": "2848.0010776552",
+          "m30": "5686.864582624",
+          "h1": "11425.8451666306",
+          "h6": "68768.6826187042",
+          "h24": "224193.832790696"
+        },
+        "reserve_in_usd": "684125.7392"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_GPsGe2Zb8g8HrWnWmN2HF1QNFfckApMAexuM6yCqVBgt",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000007711873396",
+        "base_token_price_native_currency": null,
+        "quote_token_price_usd": "71.951778784481193694914602346583604662121772195",
+        "quote_token_price_native_currency": null,
+        "base_token_price_quote_token": null,
+        "quote_token_price_base_token": null,
+        "address": "GPsGe2Zb8g8HrWnWmN2HF1QNFfckApMAexuM6yCqVBgt",
+        "name": "GOTF / SOL",
+        "pool_created_at": "2026-12-02T15:16:56Z",
+        "token_price_usd": "0.000007711873396",
+        "fdv_usd": "7711.8695566584",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "0.0"
+        },
+        "reserve_in_usd": "0.0"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    },
+    {
+      "id": "solana_CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+      "type": "token",
+      "attributes": {
+        "address": "CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+        "name": "GOTF",
+        "symbol": "GOTF",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/eszsegbut53mjjb3adj7rwdnas7e",
+        "coingecko_coin_id": null
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "pump-fun",
+      "type": "dex",
+      "attributes": {
+        "name": "Pump.fun"
+      }
+    }
+  ]
+}
