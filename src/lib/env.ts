@@ -26,7 +26,7 @@ export type PaymentEnv = {
   cdpApiKeySecret?: string;
 };
 
-/** Upstash REST credentials, or null when rate limits are off. */
+/** Upstash REST credentials. */
 export type RateLimitEnv = {
   url: string;
   token: string;
@@ -216,6 +216,26 @@ export function getRateLimitEnv(): RateLimitEnv | null {
     ),
     token,
   };
+}
+
+/**
+ * Returns the free-surface limit per minute. Unset means 20.
+ *
+ * @returns A positive integer.
+ * @throws {Error} When the value is not a positive integer. The value is not included.
+ */
+export function getRateLimitPerMinute(): number {
+  const raw = readEnv("RATE_LIMIT_PER_MINUTE");
+  if (raw === undefined) {
+    return 20;
+  }
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new Error(
+      "Invalid environment variable RATE_LIMIT_PER_MINUTE. Expected a positive integer.",
+    );
+  }
+  return parsed;
 }
 
 /**

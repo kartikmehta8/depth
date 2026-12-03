@@ -46,7 +46,10 @@ export async function handleDepthGet(
     return toNext(problem(400, "INVALID_QUERY", parsed.failure.detail));
   }
   try {
-    const report = await buildReport(parsed.query);
+    const report = await buildReport({
+      ...parsed.query,
+      countRateLimit: false,
+    });
     log("info", "depth request", {
       requestId,
       mint: parsed.query.mint,

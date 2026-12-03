@@ -2,6 +2,7 @@
  * @file Builds a DepthReport from CoinGecko for one mint and trade size.
  */
 
+import { enforceRateLimitForCurrentRequest } from "@/lib/http/rate-limit";
 import { decodePayload } from "@/lib/attestation/layout";
 import { signReport } from "@/lib/attestation/sign";
 import { getPoolTrades, getTokenInfo, getTokenPools } from "@/lib/coingecko";
@@ -26,16 +27,22 @@ const UPSTREAM_RETRY_SECONDS = 30;
  * @param input.sizeUsd Trade size in USD.
  * @param input.side Buy or sell.
  * @param input.nowMs Clock for age and generatedAt. Defaults to the current time.
+ * @param input.countRateLimit When false, this call does not use the free-surface limiter. The paid route sets it.
  * @returns A report that matches the schema.
  * @throws {ReportError} When the token is missing, has no liquidity, or CoinGecko fails.
+ * @throws {RateLimitError} When the free-surface limiter rejects the call.
  */
 export async function buildReport(input: {
   mint: string;
   sizeUsd: number;
   side: "buy" | "sell";
   nowMs?: number;
+  countRateLimit?: boolean;
 }): Promise<DepthReport> {
   const nowMs = input.nowMs ?? Date.now();
+  if (input.countRateLimit !== false) {
+    await enforceRateLimitForCurrentRequest();
+  }
   const [poolsResult, infoResult] = await Promise.allSettled([
     getTokenPools(input.mint),
     getTokenInfo(input.mint),
