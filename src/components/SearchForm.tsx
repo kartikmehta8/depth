@@ -4,7 +4,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { MAX_MINT_INPUT_LENGTH, isSolanaMint } from "@/lib/mint";
@@ -12,7 +12,7 @@ import { MAX_MINT_INPUT_LENGTH, isSolanaMint } from "@/lib/mint";
 import type { ExampleMint } from "@/lib/example-mints";
 import type { ChangeEvent, FormEvent } from "react";
 
-const INVALID_MINT = "Enter a valid Solana mint address.";
+export const INVALID_MINT = "Enter a valid Solana mint address.";
 const OFFLINE = "You are offline. Connect and try again.";
 
 /**
@@ -21,21 +21,27 @@ const OFFLINE = "You are offline. Connect and try again.";
  *
  * @param props.examples The JUP, BONK, WIF, and JTO chips. Omitted on the compact bar.
  * @param props.variant Page stack, or the compact field in the top bar.
+ * @param props.initialMint A mint to show before the reader types. Used when the path mint is invalid.
+ * @param props.initialError An error to show before the first submit.
  * @returns The search form and, on the page variant, the example chips.
  */
 export function SearchForm({
   examples = [],
   variant = "page",
+  initialMint = "",
+  initialError = null,
 }: {
   examples?: readonly ExampleMint[];
   variant?: "page" | "compact";
+  initialMint?: string;
+  initialError?: string | null;
 }) {
   const router = useRouter();
   const fieldRef = useRef<HTMLInputElement>(null);
-  const [mint, setMint] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [mint, setMint] = useState(initialMint);
+  const [error, setError] = useState<string | null>(initialError);
   const [busy, setBusy] = useState(false);
-  const fieldId = variant === "compact" ? "mint-bar" : "mint";
+  const fieldId = useId();
   const errorId = `${fieldId}-error`;
 
   /**
@@ -45,20 +51,9 @@ export function SearchForm({
     function onOnline() {
       setError((current) => (current === OFFLINE ? null : current));
     }
-    function onKey(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
-        return;
-      }
-      const menu = document.querySelector("details.nav-sheet[open]");
-      if (menu instanceof HTMLDetailsElement) {
-        menu.open = false;
-      }
-    }
     window.addEventListener("online", onOnline);
-    window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("online", onOnline);
-      window.removeEventListener("keydown", onKey);
     };
   }, []);
 

@@ -47,6 +47,24 @@ test("trims spaces and a trailing newline before opening the report", () => {
   expect(screen.queryByRole("alert")).toBeNull();
 });
 
+test("shows a prefilled mint and its error before submit", () => {
+  render(
+    <SearchForm
+      initialMint="not-a-mint"
+      initialError="Enter a valid Solana mint address."
+    />,
+  );
+
+  expect(
+    (screen.getByRole("textbox", { name: "Mint address" }) as HTMLInputElement)
+      .value,
+  ).toBe("not-a-mint");
+  expect(screen.getByRole("alert").textContent).toBe(
+    "Enter a valid Solana mint address.",
+  );
+  expect(push).not.toHaveBeenCalled();
+});
+
 test("asks for a mint when the field is blank", () => {
   render(<SearchForm examples={EXAMPLE_MINTS} />);
 

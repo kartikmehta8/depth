@@ -14,7 +14,8 @@ import type { ReactNode } from "react";
 export function UnavailablePanel({ action }: { action: ReactNode }) {
   return (
     <section className="surface stack" role="alert">
-      <h1 className="page-title">Could not load this report.</h1>
+      <h1 className="page-title">Could not load this report</h1>
+      <p>Try again in a moment.</p>
       {action}
     </section>
   );

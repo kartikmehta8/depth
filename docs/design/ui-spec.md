@@ -190,7 +190,7 @@ Every screen has one `h1`, one primary action, and a single left edge from title
 | State | Behaviour |
 |---|---|
 | Initial | Empty field, enabled Search, four example chips, For agents visible. Focus can sit in the field if it does not trap keyboard users arriving at the page. |
-| Loading (navigation after a valid submit) | Search button busy (`aria-busy="true"`, label `Searching`, disabled). Do not invent a results skeleton on `/`. The report route's `loading.tsx` takes over. |
+| Loading (navigation after a valid submit) | Search button busy (`aria-busy="true"`, label `Searching`, disabled). Do not invent a results skeleton on `/`. The report route awaits its result before it paints. |
 | Empty | Same as initial. There is no empty-results list. |
 | Invalid mint / no navigate | Inline error under the field, `role="alert"`, `aria-invalid="true"`, `aria-describedby` pointing at the error id. Focus moves to the field. URL stays `/`. |
 | Unknown mint | Does not happen on `/`. The report's `not-found.tsx` handles it after navigation. |
@@ -237,14 +237,14 @@ Trim the field before validate (spaces, trailing newline). Client and server bot
 | State | Behaviour |
 |---|---|
 | Initial (success) | Full report as above. Live region announces once: `Report ready. Verdict {verdict}. Exit cost {percent} for {compactUsd} {side}.` Do not include the raw symbol in the announcement (untrusted). |
-| Loading | `src/app/t/[mint]/loading.tsx`. Final layout, labels and headers visible, values replaced by flat `--raised` bars at the real height (24px bars for KPIs, 48px rows for pools). No shimmer, no layout shift when data arrives. |
+| Loading | `ReportSkeleton` is the fallback around a successful report only. There is no route `loading.tsx`: that file commits status 200 before `notFound()`. Labels stay visible. Values are flat `--raised` bars. No shimmer. |
 | Empty reasons | `ReasonList` keeps its header and frame, and shows `No risks found` in the block. Not a blank list. |
 | One pool / twenty pools | One pool: a short table or a single card, no leftover void. Twenty: readable rows, long `dexId` values wrap, page does not scroll sideways. At 768+ a table; below 768 stacked cards. Excluded pools stay in the list with their reason, visually quieter (`--muted`), not dropped. |
-| Unknown mint | `not-found.tsx`. Title `Mint not found`. One sentence: `No token was found for this address.` Primary `Search another mint` links to `/`. HTTP 404. |
+| Unknown mint | `not-found.tsx`. The searched mint is echoed. Title `Mint not found`. One sentence: `No token was found for this address.` Primary `Search another mint` links to `/`. HTTP 404. |
 | No liquidity (422) | Keep the shell and the mint identity. In the report canvas: `No usable pools` and one sentence that no included pool passed the reserve and price filters. Offer size/side only if useful; otherwise just the back link to `/`. Do not pretend there is a curve. **[confirm]** the page may call `buildReport` and map `NoLiquidityError` / `NO_LIQUIDITY` to this state. |
 | Invalid query (`size` or `side`) | Do not call the engine with bad input. Inline error on the query form, HTTP 400 if the request was bad enough to reject, canvas otherwise empty of invented numbers. |
-| CoinGecko / upstream down | `error.tsx`. `Could not load this report.` Retry button that resets the error boundary. No upstream body, no stack, no internal code names. HTTP 503 when that is the status. |
-| Rate limited | Friendly page or in-shell message: `Too many reports just now. Try again in {seconds} seconds.` HTTP 429, honour `Retry-After`. Confirmed: the one shared free-surface limiter from #8, 20/min/IP by default, configurable by env. Not 30. |
+| CoinGecko / upstream down | `error.tsx` and the known 503 result. Heading `Could not load this report` plus `Try again in a moment.` Retry. No upstream body, no stack, no internal code names. The document status stays 200: a Server Component cannot set 503, and the proxy must not call the limiter. |
+| Rate limited | Heading `Too many reports`. Detail `Try again in {seconds} seconds.` The document status stays 200 for the same reason. Confirmed: the one shared free-surface limiter from #8, 20/min/IP by default, configurable by env. Not 30. |
 | Offline | If the document is already rendered, it stays. If a size/side submit or retry happens offline, block the submit and show `You are offline.` A small client banner is allowed when `offline`. |
 | Error generic | Same `error.tsx` pattern: one sentence, Retry, optional request id if the server provides one. Never leak internals. |
 | Long content / overflow | Reasons wrap in the 382px column. Mint, pool address, signer, payload: mono, mid-truncate, `title` + copy. Tables scroll inside their frame if needed; first column (DEX or short name) can stay sticky. Code and base64 in attestation sit in a closed `<details>` so the page is not a wall of payload. The page itself never grows a horizontal scrollbar at 360, 768, 1280, or 1440. |
@@ -271,7 +271,7 @@ Trim the field before validate (spaces, trailing newline). Client and server bot
 
 ### 5.4 Shared system states
 
-`loading.tsx`, `error.tsx`, `not-found.tsx` are required for `/t/[mint]`. Home and docs may use lighter local states. All three keep the shell so the product is still named.
+`error.tsx` and `not-found.tsx` are required for `/t/[mint]`. The route has no `loading.tsx`, so `notFound()` can set 404. Home and docs may use lighter local states. The shell stays so the product is still named.
 
 ---
 
@@ -283,15 +283,15 @@ Interaction states to implement on every control: default, hover (`--raised` on 
 
 | Component | Variants | Notes |
 |---|---|---|
-| `AppShell` | default, phone (nav in a full-screen sheet from the menu button) | Wordmark, Home, Docs, optional compact search. Menu button accessible name `Open menu`. Sheet closes on route change and Escape. |
+| `AppShell` | default, phone (nav in a full-screen sheet from the menu button) | Wordmark, Home, Docs, optional compact search. Menu button accessible name `Open menu`, or `Close menu` while the sheet is open. Escape closes the sheet and returns focus to the button. |
 | `SearchForm` | page (home, stacked), compact (top bar) | Client. Label, input, submit, inline error. Trims, validates, then `router` or a GET to `/t/[mint]`. GET is fine if the form `action` is a stub that only runs after valid; invalid must not navigate. Prefer JS validation plus a server redirect that re-validates. |
 | Example chips | default, current (if the open report matches) | Links, not radio chrome. |
 | `VerdictBadge` | `ok`, `caution`, `avoid` | Word + outline icon + pill pair. Never colour alone. Icon meanings: check, alert, stop. `aria-label` e.g. `Verdict: avoid`. |
 | `StatTile` | `exit`, `manipulation`, `confidence` | Used as cells in one divided strip. Label 12px `--muted`, value 24px tabular, unit in 12px `--faint` suffix (`%`, `USD`). No icon tile, no sparkline. |
 | `QueryForm` | default, compact | Server-friendly `<form method="get">`. Fields: `size` (number, min > 0, max 1_000_000), `side` (`buy` \| `sell` segment). Visible `Update` submit, 44px. Works with JS off. |
-| `ExitCurveChart` | data, empty (axes only), loading (frame, no fake line) | Plain SVG, `viewBox`, log-scale x over `EXIT_CURVE_SIZES_USD`, y in percent. One hue `#7ad4e8`. Sounding line at `query.sizeUsd`. `role="img"` + `aria-label` that summarises the curve (cost rises from A% at $100 to B% at $100,000; at the selected size it is C%). Visually hidden table of all points. No chart library. |
+| `ExitCurveChart` | data, empty (axes only), loading (frame, no fake line) | Plain SVG, `viewBox`, log-scale x over the curve the report returns. Repeated sizes collapse. The chart does not add a point. Y is percent. One hue `#7ad4e8`. The sounding line sits on the point whose size matches the query. A visible line states the selected size and cost. `role="img"` plus a title that summarises the real points. Visually hidden table of those points. No chart library. |
 | `ReasonList` | list, empty (`No risks found`) | Each row: severity word (`critical` … `info`) + message. Severity also has a small icon. Sort critical to info. Messages are fixed text and numbers only. |
-| `PoolList` | table (≥768), cards (<768); included / excluded | Columns: DEX (`dexId`, wrap), model, reserve (right, compact USD), included (Yes / No), reason (`excludedReason` or `-`). Address in mono, truncated, in a subline or last column. One pool and twenty pools both work. |
+| `PoolList` | table (≥768), cards (<768); included / excluded | Columns: DEX (`dexId`, wrap), model, reserve (right, compact USD), included (Yes / No), reason (`excludedReason` or `-`). Address in mono, truncated, in a subline or last column. One pool and twenty pools both work. More than six pools: the rest sit in a `Show all N` disclosure. |
 | `AttestationDetails` | default | `layout`, `signer` (mono, copy), issued time if decoded, `<details>` for payload and signature. Do not dump base64 open on the page. |
 | `CopyJsonButton` | idle, copied, failed | Client. Copies `JSON.stringify(report)` . Name `Copy report JSON`. On success, `Copied`, live region polite. After 2s return to Copy. No animation if reduced motion, just the text change. |
 | Error / retry | page, inline | Sentence + `Retry`. Negative colour only on a small icon or word, not the whole block. |
@@ -496,7 +496,7 @@ Issue #9 criteria and edge cases, to the section that covers them.
 | `prefers-reduced-motion`: no animations | §3.3 |
 | Design tokens in `globals.css` `@theme` (surface, text, border, accent, verdict, type, radius) | §3 |
 | Components in `src/components/` as named in the issue | §6 |
-| `loading.tsx`, `error.tsx`, `not-found.tsx` for `/t/[mint]` | §5.2, §5.4 |
+| `error.tsx` and `not-found.tsx` for `/t/[mint]`. No route `loading.tsx` | §5.2, §5.4 |
 | Rate limit on the report page with the #8 limiter | §5.2; §9.2 item 3 |
 | Page metadata (title, description, Open Graph text) | Per route: home title `Depth`, description = the h1 or subline. Report: `Depth report` plus sanitised symbol if safe, else truncated mint. Docs: `Depth docs`. OG text only, no external OG image |
 | Server components by default; client only `SearchForm` and `CopyJsonButton` | §6 (plus optional `OfflineNotice`) |

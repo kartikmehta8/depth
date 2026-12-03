@@ -1,18 +1,16 @@
 /**
- * @file Loading state for a token report.
- * Labels stay visible. Values are flat bars. No shimmer.
+ * @file Report frame shown only while a successful report suspends.
+ * It does not wrap the page, so a not-found or error status is already set.
  */
-
-import { PageShell } from "@/components/SiteChrome";
 
 /**
- * Shows the report frame while the report renders.
+ * Shows the report labels while values are still rendering.
  *
- * @returns The loading state.
+ * @returns Flat bars in the cost strip. No shimmer.
  */
-export default function ReportLoading() {
+export function ReportSkeleton() {
   return (
-    <PageShell current="report" showSearch>
+    <div className="stack">
       <p role="status">Loading report</p>
       <div className="kpi-strip" aria-hidden="true">
         <div className="kpi-cell">
@@ -29,6 +27,6 @@ export default function ReportLoading() {
         </div>
       </div>
       <div className="h-48 rounded-card bg-raised" aria-hidden="true" />
-    </PageShell>
+    </div>
   );
 }

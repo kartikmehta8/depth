@@ -20,6 +20,8 @@ import {
   formatUsdCompact,
 } from "@/lib/format";
 
+import { sanitizeSymbol } from "@/lib/report/types";
+
 import type { DepthReport } from "@/lib/report/types";
 
 /**
@@ -51,6 +53,7 @@ export function ReportView({
   locale?: string;
 }) {
   const sideLabel = report.query.side === "buy" ? "Buy" : "Sell";
+  const symbol = sanitizeSymbol(report.token.symbol);
   const json = JSON.stringify(report, null, 2);
   const announcement = `Report ready. Verdict ${report.verdict}. Exit cost ${formatBpsAsPercent(report.exitCostBps)} for ${formatUsdCompact(report.query.sizeUsd)} ${report.query.side}.`;
 
@@ -64,7 +67,7 @@ export function ReportView({
           <div className="stack">
             <div className="flex flex-wrap items-center gap-3">
               <h1 tabIndex={-1} className="report-title break-words">
-                {report.token.symbol}
+                <bdi>{symbol}</bdi>
               </h1>
               <VerdictBadge verdict={report.verdict} />
             </div>
@@ -80,10 +83,12 @@ export function ReportView({
             </p>
           </div>
           <div className="stack items-start">
-            <p className="meta">
-              Generated {formatTimestamp(report.generatedAt, locale)}
-            </p>
-            <CopyJsonButton json={json} tone="quiet" />
+            <div className="meta-row">
+              <p className="meta">
+                Generated {formatTimestamp(report.generatedAt, locale)}
+              </p>
+              <CopyJsonButton json={json} tone="quiet" />
+            </div>
             <p className="faint">Pool and price data from CoinGecko.</p>
           </div>
         </div>
@@ -128,7 +133,6 @@ export function ReportView({
           <StatTile
             label="Manipulation cost"
             value={formatUsdCompact(report.manipulationCostUsd)}
-            unit="USD"
           />
           <StatTile
             label="Confidence"
@@ -140,7 +144,7 @@ export function ReportView({
         <ExitCurveChart
           curve={report.exitCurve}
           sizeUsd={report.query.sizeUsd}
-          selectedCost={formatBpsAsPercent(report.exitCostBps)}
+          selectedCostBps={report.exitCostBps}
         />
         <ReasonList reasons={report.reasons} />
       </div>
