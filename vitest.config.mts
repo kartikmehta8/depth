@@ -12,11 +12,17 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts", "src/**/*.test.tsx", "scripts/**/*.test.ts"],
+    server: {
+      deps: {
+        inline: [/@x402\//],
+      },
+    },
   },
   resolve: {
     alias: {
       "@": path.resolve(root, "src"),
       "server-only": path.resolve(root, "src/test/server-only.ts"),
+      "next/server": path.resolve(root, "node_modules/next/server.js"),
     },
   },
 });
