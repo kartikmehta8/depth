@@ -70,6 +70,13 @@ test("returns 200 when the report builds", async () => {
     organicVolumeRatio: 1,
     top10HolderPct: 10,
     reasons: [],
+    attestation: {
+      layout: "depth-v1",
+      payload: "AA==",
+      signature: "AA==",
+      signer: "signer",
+      issuedAt: "2026-12-03T00:00:00.000Z",
+    },
   });
 
   const response = await handleDepthGet(request(`mint=${MINT}`));

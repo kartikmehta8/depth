@@ -121,7 +121,14 @@ export function getCoinGeckoEnv(): CoinGeckoEnv {
  * @throws {Error} When ATTESTATION_SECRET_KEY is missing or blank.
  */
 export function getAttestationEnv(): AttestationEnv {
-  return { secretKey: requireEnv("ATTESTATION_SECRET_KEY") };
+  const secretKey = requireEnv("ATTESTATION_SECRET_KEY");
+  const decoded = Buffer.from(secretKey, "base64");
+  if (decoded.length !== 32) {
+    throw new Error(
+      "Invalid environment variable ATTESTATION_SECRET_KEY. Expected base64 for 32 bytes.",
+    );
+  }
+  return { secretKey };
 }
 
 /**

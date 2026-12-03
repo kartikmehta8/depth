@@ -16,6 +16,7 @@ const ROOT = path.resolve(process.cwd(), "fixtures/coingecko", MINT);
 afterEach(() => {
   vi.unstubAllGlobals();
   delete process.env.COINGECKO_API_KEY;
+  delete process.env.ATTESTATION_SECRET_KEY;
 });
 
 /**
@@ -26,6 +27,7 @@ afterEach(() => {
  */
 function stubJup(symbol?: string): void {
   process.env.COINGECKO_API_KEY = "cg-test-key";
+  process.env.ATTESTATION_SECRET_KEY = Buffer.alloc(32, 7).toString("base64");
   const pools = readFileSync(path.join(ROOT, "pools.json"), "utf8");
   const infoRaw = JSON.parse(
     readFileSync(path.join(ROOT, "info.json"), "utf8"),
