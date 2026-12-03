@@ -51,6 +51,13 @@ export const depthReportSchema = z.object({
   organicVolumeRatio: z.number().nullable(),
   top10HolderPct: z.number().nullable(),
   reasons: z.array(reasonSchema),
+  attestation: z.object({
+    layout: z.literal("depth-v1"),
+    payload: z.string(),
+    signature: z.string(),
+    signer: z.string(),
+    issuedAt: z.string(),
+  }),
 });
 
 /** A depth report. */

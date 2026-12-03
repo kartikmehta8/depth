@@ -2,6 +2,8 @@
  * @file Builds a DepthReport from CoinGecko for one mint and trade size.
  */
 
+import { decodePayload } from "@/lib/attestation/layout";
+import { signReport } from "@/lib/attestation/sign";
 import { getPoolTrades, getTokenInfo, getTokenPools } from "@/lib/coingecko";
 import { CoinGeckoError } from "@/lib/coingecko/errors";
 import type { Trade } from "@/lib/coingecko/types";
@@ -81,8 +83,27 @@ export async function buildReport(input: {
     oldestPoolCreatedAtMs: created.length === 0 ? null : Math.min(...created),
     sizeUsd: input.sizeUsd,
   });
+  const attestation = signReport({
+    mint: input.mint,
+    issuedAtSeconds: Math.trunc(nowMs / 1000),
+    sizeUsd: input.sizeUsd,
+    side: input.side,
+    exitCostBps: depth.exitCostBps,
+    manipulationCostUsd: depth.manipulationCostUsd,
+    confidence: assessment.confidence,
+    verdict: assessment.verdict,
+  });
+  const decoded = decodePayload(Buffer.from(attestation.payload, "base64"));
+  if (decoded.mint !== input.mint) {
+    throw new ReportError(
+      503,
+      "UPSTREAM_UNAVAILABLE",
+      "The report could not be built.",
+    );
+  }
   const report = {
     version: "1" as const,
+    attestation,
     token: { mint: input.mint, symbol: sanitizeSymbol(info.symbol) },
     query: { sizeUsd: input.sizeUsd, side: input.side },
     generatedAt: new Date(nowMs).toISOString(),
