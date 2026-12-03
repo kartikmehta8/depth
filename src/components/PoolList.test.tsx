@@ -4,7 +4,7 @@
  * @file Tests for one pool and twenty pools, including a long venue name.
  */
 
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
 import { PoolList } from "@/components/PoolList";
@@ -31,7 +31,12 @@ test("renders twenty pools and wraps a long venue name", () => {
 
   render(<PoolList pools={pools} />);
 
-  expect(screen.getAllByRole("row")).toHaveLength(21);
+  const tables = screen.getAllByRole("table");
+  const summary = screen.getByText("Show all 20");
+  expect(tables).toHaveLength(2);
+  expect(summary.closest("details")?.open).toBe(false);
+  expect(within(tables[0]!).getAllByRole("row")).toHaveLength(7);
+  expect(within(tables[1]!).getAllByRole("row")).toHaveLength(15);
   const cell = screen.getByText(longName);
   expect(cell.className).toContain("break-words");
   expect(screen.getByText("Excluded: Low reserve")).toBeTruthy();

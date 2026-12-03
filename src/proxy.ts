@@ -3,13 +3,52 @@
  * before any report is built.
  * This file does not call the rate limiter or buildReport. The page does,
  * once. Calling them here as well would count the free limiter twice.
+ * It does forward the path mint so the not-found page can echo it.
  */
 
 import { NextResponse } from "next/server";
 
 import { parseDepthQuery } from "@/lib/http/parse-depth-query";
+import { MAX_MINT_INPUT_LENGTH } from "@/lib/mint";
 
 import type { NextRequest } from "next/server";
+
+const MINT_HEADER = "x-depth-mint";
+
+/**
+ * Copies the incoming headers and replaces any client mint header.
+ * Control characters are removed so the value cannot break the header.
+ *
+ * @param request The incoming request.
+ * @param mint The decoded path mint.
+ * @returns Headers for the forwarded request.
+ */
+function requestWithMint(request: NextRequest, mint: string): Headers {
+  const headers = new Headers(request.headers);
+  const safe = mint
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .slice(0, MAX_MINT_INPUT_LENGTH);
+  headers.set(MINT_HEADER, safe);
+  return headers;
+}
+
+/**
+ * Continues to the page with cache headers and the mint header.
+ *
+ * @param request The incoming request.
+ * @param mint The decoded path mint.
+ * @param status Optional document status. Omitted when the query parsed.
+ * @returns The proxy response.
+ */
+function continueWith(request: NextRequest, mint: string, status?: number) {
+  const headers = new Headers();
+  headers.set("Cache-Control", "private, no-store");
+  return NextResponse.next({
+    headers,
+    ...(status === undefined ? {} : { status }),
+    request: { headers: requestWithMint(request, mint) },
+  });
+}
 
 /**
  * Stamps Cache-Control on every report response.
@@ -34,9 +73,9 @@ export function proxy(request: NextRequest) {
   params.set("mint", mint);
   const parsed = parseDepthQuery(params);
   if (!parsed.ok) {
-    return NextResponse.next({ status: 400, headers });
+    return continueWith(request, mint, 400);
   }
-  return NextResponse.next({ headers });
+  return continueWith(request, mint);
 }
 
 export const config = {

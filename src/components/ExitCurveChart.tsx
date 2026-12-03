@@ -1,6 +1,7 @@
 /**
  * @file Plain SVG exit-cost curve. Log size on x, percent on y.
  * Axis labels are HTML so they stay 12px when the plot scales.
+ * The plot uses the curve it is given. It does not add a size of its own.
  */
 
 import { useId } from "react";
@@ -12,6 +13,25 @@ import type { ExitCurvePoint } from "@/lib/report/types";
 const VIEW_WIDTH = 640;
 const VIEW_HEIGHT = 220;
 const PAD = 12;
+
+/**
+ * Keeps the first cost for each size, then sorts by size.
+ * A repeated size would draw two circles on the same x.
+ *
+ * @param curve The points from the report, in any order.
+ * @returns One point per size, smallest first.
+ */
+function uniqueBySize(curve: readonly ExitCurvePoint[]): ExitCurvePoint[] {
+  const bySize = new Map<number, ExitCurvePoint>();
+  for (const point of curve) {
+    if (!bySize.has(point.sizeUsd)) {
+      bySize.set(point.sizeUsd, point);
+    }
+  }
+  return [...bySize.values()].sort(
+    (left, right) => left.sizeUsd - right.sizeUsd,
+  );
+}
 
 /**
  * Builds the accessible summary of a curve.
@@ -87,20 +107,22 @@ function axisLabels(curve: readonly ExitCurvePoint[]): ExitCurvePoint[] {
 
 /**
  * Draws the exit curve, the sounding line, and a hidden table of the points.
+ * The sounding line sits on the curve point whose size matches the query.
+ * A size the curve does not contain is not drawn and is not clamped to the edge.
  *
- * @param props.curve One point per trade size.
- * @param props.sizeUsd The selected trade size. Draws the sounding line.
- * @param props.selectedCost The exit cost at that size, for the text alternative.
+ * @param props.curve One point per trade size. Repeated sizes collapse.
+ * @param props.sizeUsd The selected trade size. Draws the sounding line when that size is on the curve.
+ * @param props.selectedCostBps The exit cost at that size, in basis points, for the visible label.
  * @returns The chart, or a sentence when the curve is empty.
  */
 export function ExitCurveChart({
   curve,
   sizeUsd,
-  selectedCost,
+  selectedCostBps,
 }: {
   curve: readonly ExitCurvePoint[];
   sizeUsd?: number;
-  selectedCost?: string;
+  selectedCostBps?: number;
 }) {
   const titleId = useId();
   if (curve.length === 0) {
@@ -113,16 +135,18 @@ export function ExitCurveChart({
       </section>
     );
   }
-  const ordered = [...curve].sort(
-    (left, right) => left.sizeUsd - right.sizeUsd,
-  );
+  const ordered = uniqueBySize(curve);
   const first = ordered[0];
   const last = ordered[ordered.length - 1];
   if (first === undefined || last === undefined) {
     return null;
   }
   const maxBps = Math.max(...ordered.map((point) => point.costBps), 1);
-  const label = curveLabel(ordered, selectedCost);
+  const selected = ordered.find((point) => point.sizeUsd === sizeUsd);
+  const labelBps = selectedCostBps ?? selected?.costBps;
+  const selectedText =
+    labelBps === undefined ? undefined : formatBpsAsPercent(labelBps);
+  const label = curveLabel(ordered, selectedText);
   const coordinates = ordered.map((point) => ({
     point,
     x: xForSize(point.sizeUsd, first.sizeUsd, last.sizeUsd),
@@ -130,24 +154,27 @@ export function ExitCurveChart({
   }));
   const line = coordinates.map((entry) => `${entry.x},${entry.y}`).join(" ");
   const baseline = VIEW_HEIGHT - PAD;
-  const clamped =
-    sizeUsd === undefined
-      ? undefined
-      : Math.min(Math.max(sizeUsd, first.sizeUsd), last.sizeUsd);
   const soundX =
-    clamped === undefined
+    selected === undefined
       ? undefined
-      : xForSize(clamped, first.sizeUsd, last.sizeUsd);
+      : xForSize(selected.sizeUsd, first.sizeUsd, last.sizeUsd);
+  const selectedLine =
+    sizeUsd === undefined || selectedText === undefined
+      ? undefined
+      : `Selected ${formatUsdCompact(sizeUsd)} · ${selectedText}`;
 
   return (
     <section aria-labelledby="curve-heading" className="stack">
       <h2 id="curve-heading" className="section-title">
         Exit cost by size
       </h2>
+      {selectedLine === undefined ? null : (
+        <p className="chart-selected">{selectedLine}</p>
+      )}
       <div className="chart-frame">
         <div className="chart-y" aria-hidden="true">
           <span>{formatBpsAsPercent(maxBps)}</span>
-          <span>0%</span>
+          <span>{formatBpsAsPercent(0)}</span>
         </div>
         <svg
           role="img"
@@ -178,6 +205,7 @@ export function ExitCurveChart({
           />
           {soundX === undefined ? null : (
             <line
+              data-sounding="selected"
               x1={soundX}
               y1={PAD}
               x2={soundX}

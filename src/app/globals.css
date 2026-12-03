@@ -49,7 +49,7 @@
   --raised: #2a2a2a;
   --border: #1a1a1a;
   --rule: #161616;
-  --control: #444444;
+  --control: #626262;
   --text: #ffffff;
   --muted: #b4b4b4;
   --faint: #949494;
@@ -82,7 +82,7 @@
   --color-raised: #2a2a2a;
   --color-border: #1a1a1a;
   --color-rule: #161616;
-  --color-control: #444444;
+  --color-control: #626262;
   --color-text: #ffffff;
   --color-muted: #b4b4b4;
   --color-faint: #949494;
@@ -251,6 +251,12 @@ body {
 
 .docs-layout {
   width: min(720px, 100%);
+  min-width: 0;
+}
+
+.docs-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .page-title {
@@ -276,6 +282,13 @@ body {
   color: var(--muted);
   font-size: var(--fs-body);
   line-height: 20px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
 }
 
 .faint {
@@ -316,8 +329,9 @@ body {
 .btn-quiet {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
-  padding-inline: 8px;
+  padding-inline: 0;
   color: var(--text);
   background: transparent;
   font-size: 14px;
@@ -358,7 +372,9 @@ body {
 
 .code-well,
 .url-code {
+  display: block;
   max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -563,6 +579,19 @@ fieldset {
   color: var(--faint);
   font-size: 12px;
   line-height: 16px;
+}
+
+.chart-selected {
+  color: var(--text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pool-more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
 }
 
 .verdict {

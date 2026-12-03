@@ -29,10 +29,12 @@ test("keeps 3 significant digits for a tiny price", () => {
   expect(formatPriceUsd(0.85)).toBe("$0.85");
 });
 
-test("formats basis points as a percent", () => {
+test("formats basis points as a percent with two decimals", () => {
   expect(formatBpsAsPercent(186)).toBe("1.86%");
   expect(formatBpsAsPercent(12)).toBe("0.12%");
-  expect(formatBpsAsPercent(0)).toBe("0%");
+  expect(formatBpsAsPercent(309)).toBe("3.09%");
+  expect(formatBpsAsPercent(1300)).toBe("13.00%");
+  expect(formatBpsAsPercent(0)).toBe("0.00%");
 });
 
 test("formats confidence on the 0 to 100 scale", () => {

@@ -63,17 +63,51 @@ export function CopyJsonButton({
     message === "Copied" || message === "Copy failed" ? message : label;
 
   return (
-    <div className="flex flex-col items-start">
+    <>
       <button
         type="button"
         onClick={onClick}
         className={tone === "quiet" ? "btn-quiet" : "btn-primary"}
       >
+        <CopyIcon />
         {idle}
       </button>
       <p role="status" className="sr-only">
         {message ?? ""}
       </p>
-    </div>
+    </>
+  );
+}
+
+/**
+ * Draws a two-sheet copy mark. It is hidden from the accessible name.
+ *
+ * @returns The icon.
+ */
+function CopyIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="5.5"
+        y="5.5"
+        width="8"
+        height="8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M3 10.5V2.5h8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
   );
 }

@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 
+import { NavMenu } from "@/components/NavMenu";
 import { SearchForm } from "@/components/SearchForm";
 
 import type { ReactNode } from "react";
@@ -48,19 +49,7 @@ export function SiteHeader({
         <nav className="nav-inline" aria-label="Primary">
           {links}
         </nav>
-        <details className="nav-sheet">
-          <summary className="menu-button" aria-label="Open menu">
-            Menu
-          </summary>
-          <nav aria-label="Primary">
-            {links}
-            {showSearch ? (
-              <div className="menu-search">
-                <SearchForm variant="page" />
-              </div>
-            ) : null}
-          </nav>
-        </details>
+        <NavMenu showSearch={showSearch}>{links}</NavMenu>
         {showSearch ? (
           <div className="top-search bar-search">
             <SearchForm variant="compact" />

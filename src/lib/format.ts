@@ -115,13 +115,13 @@ export function formatPriceUsd(value: number): string {
  * Prints basis points as a percent.
  *
  * @param costBps The cost in basis points. 100 basis points is 1 percent.
- * @returns A percent string such as "1.86%", or "n/a".
+ * @returns A percent string with two decimal places, such as "13.00%", or "n/a".
  */
 export function formatBpsAsPercent(costBps: number): string {
   return formatFinite(costBps, (finite) => {
     const text = new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 2,
-      minimumFractionDigits: 0,
+      minimumFractionDigits: 2,
     }).format(finite / 100);
     return `${text}%`;
   });
