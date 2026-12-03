@@ -19,6 +19,8 @@
     "eval": "tsx scripts/eval.ts",
     "keys:generate": "tsx scripts/generate-keys.ts",
     "attest:verify": "tsx scripts/verify-attestation.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "demo": "tsx scripts/demo-agent.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build"
   },
   "dependencies": {
@@ -27,6 +29,7 @@
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "@x402/core": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
     "@x402/next": "^2.33.0",
     "@x402/svm": "^2.33.0",
     "mcp-handler": "^2.5.0",
@@ -37,6 +40,9 @@
     "zod": "^4.6.7"
   },
   "pnpm": {
+    "overrides": {
+      "ws": ">=8.23.0"
+    },
     "peerDependencyRules": {
       "allowedVersions": {
         "eslint": "10"
