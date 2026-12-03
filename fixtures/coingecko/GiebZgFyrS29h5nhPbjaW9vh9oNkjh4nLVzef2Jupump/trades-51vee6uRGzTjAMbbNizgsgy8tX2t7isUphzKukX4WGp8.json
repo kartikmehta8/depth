@@ -1,0 +1,529 @@
+{
+  "data": [
+    {
+      "id": "solana_476823488_5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ_50_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ",
+        "tx_from_address": "4yR2DDP8YViZBwHFB6LiudtVCcDh8yfiB123wzSQ2KNz",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.320987653",
+        "to_token_amount": "15577665.732636",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.000010596358018787213222219973086959033074091363420158520360611069",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000148994572924839",
+        "volume_in_usd": "165.066523200004263734400737209170060785791973985822205863",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ_30_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ",
+        "tx_from_address": "4yR2DDP8YViZBwHFB6LiudtVCcDh8yfiB123wzSQ2KNz",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.597530862",
+        "to_token_amount": "18742742.956894",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.000009856296072048833550734545428433473958365335694362930031979844",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000138588618964364",
+        "volume_in_usd": "184.734023785455300559366347467756642261427240578291146202",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ_10_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "5mr3gPxmaoqXjZktp3YH4h7uHUmDvTHuH9bm4VzUTjAEyAoSDoko5BtLzqJD6Zmv8sVbET6Pe2kAPPoqvDH9hKUZ",
+        "tx_from_address": "4yR2DDP8YViZBwHFB6LiudtVCcDh8yfiB123wzSQ2KNz",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.419753084",
+        "to_token_amount": "18848574.334825",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000091301669526333181691585433523603644664805173849146245440527453",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000128378573414394",
+        "volume_in_usd": "172.090630496071779828837176823087049686639411189767778964",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_110_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.330864196",
+        "to_token_amount": "19575859.15171",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000084680285364649674714995732056537189602188363091369373675143843",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000119068296207903",
+        "volume_in_usd": "165.768933922499106627456036655124531832546606687061247916",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_90_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.419753084",
+        "to_token_amount": "21977374.455978",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000078303543874533138026257095294065974039123033536606939380982642",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.00000011010200917525",
+        "volume_in_usd": "172.090630496071779828837176823087049686639411189767778964",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_70_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.528395059",
+        "to_token_amount": "25000232.802072",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000071926189651662021157490512912638766517706451231578952213700302",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000101134860583796",
+        "volume_in_usd": "179.817148585753225980212361037330788067542591286507546689",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_50_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.4691358",
+        "to_token_amount": "26701801.971435",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.00000657643571649287864254046955751737619767208889295891649922825852",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000924707554434501",
+        "volume_in_usd": "175.6026841796650814579971192072316833537136848875181418",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_30_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "2.330864196",
+        "to_token_amount": "27578548.893703",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000060107924663269382468765550517228704661279712380741303465109125",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000845172893245375",
+        "volume_in_usd": "165.768933922499106627456036655124531832546606687061247916",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph_10_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3WunkoGxRwivjtiY4r5jGfjVA8B1WHCo2FVaxbBy94UTx2pL1gYfGiCuKZXj5safKBwKRLJxyrpyDUTp9GH6jwph",
+        "tx_from_address": "BavuE4KkGf5sNeNie5UymX1MAPBgRAbVkKiB7jWkg2va",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "1.283950616",
+        "to_token_amount": "16295983.875756",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000056034294381743590638143689145639868417791802284935775452758042",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000787893892009902",
+        "volume_in_usd": "91.313395773425842358158501987760475343931116141509433736",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko_90_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko",
+        "tx_from_address": "GRzi5T1ttJBuaNEgiXc17MvSn8cSnvoRkjRYsGJa7Ume",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "6.062488777",
+        "to_token_amount": "15575967.469105",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000276810200468595828107485945900617564903635372411678762021094788",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000389220688154683",
+        "volume_in_usd": "431.158667761528145984476970481807123597943432638210195667",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko_70_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko",
+        "tx_from_address": "GRzi5T1ttJBuaNEgiXc17MvSn8cSnvoRkjRYsGJa7Ume",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "14.814814813",
+        "to_token_amount": "46504962.872204",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000226559928431269573288994717269302535697659776782963589883373639",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000318564168166551",
+        "volume_in_usd": "1053.616106002538621878467502250229719755196541815325834223",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko_50_1796269239",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko",
+        "tx_from_address": "GRzi5T1ttJBuaNEgiXc17MvSn8cSnvoRkjRYsGJa7Ume",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "11.85185185",
+        "to_token_amount": "49262206.176722",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.000017110335695275411561248576503415817790905678251038948869662086",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000240587110684466",
+        "volume_in_usd": "842.89288477358326263722062373843486443083678937563860635",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko_30_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko",
+        "tx_from_address": "GRzi5T1ttJBuaNEgiXc17MvSn8cSnvoRkjRYsGJa7Ume",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "7.901234566",
+        "to_token_amount": "41563765.605356",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000135196746882152444941415208523756461915385530865952622513137888",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000190099103171293",
+        "volume_in_usd": "561.928589801642783648891452389375057331690452789388969186",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476823488_3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko_10_1796269238",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476823488,
+        "block_timestamp": "2026-12-03T03:40:37Z",
+        "tx_hash": "3KWyUdZfxbUUui5mU2vJ8XNFChRgur6nPxgRfWHT8Xqcuxghb48qugkvZfCwKUTnBTaYqPfdfHqCt7mEPEacihko",
+        "tx_from_address": "GRzi5T1ttJBuaNEgiXc17MvSn8cSnvoRkjRYsGJa7Ume",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "3.950617282",
+        "to_token_amount": "24279306.468646",
+        "price_from_in_usd": "71.119087163883445154372278433301110191555152571",
+        "price_to_in_usd": "0.0000115721713547516761400440391693884567969070293683311596209148649",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.000000162715408988382",
+        "volume_in_usd": "280.964294829702304660562281040315250232544116203139332022",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476822857_5j1knV3wu9mJT6a49FmYRvspuaRZwPQrcgBcMsNALatPj1HD3Jhs6CFk9X1caD33MAgUoVJdBoBTW6UBGCC6DZ1w_20_1796269103",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476822857,
+        "block_timestamp": "2026-12-03T03:38:20Z",
+        "tx_hash": "5j1knV3wu9mJT6a49FmYRvspuaRZwPQrcgBcMsNALatPj1HD3Jhs6CFk9X1caD33MAgUoVJdBoBTW6UBGCC6DZ1w",
+        "tx_from_address": "7bnZ3dXUkT3LSrxPGkcoNWRbf6vYJ696MUpQHj6TNiPW",
+        "kind": "sell",
+        "from_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "to_token_address": "So11111111111111111111111111111111111111112",
+        "from_token_amount": "2302575.281976",
+        "to_token_amount": "0.17748309",
+        "price_from_in_usd": "0.00000548194882181306159418339133867791223666002084776388800094998385",
+        "price_to_in_usd": "71.120014048460679010937504065984636295986347267",
+        "price_from_in_currency_token": "0.0000000770802550471615",
+        "price_to_in_currency_token": "1.0",
+        "volume_in_usd": "12.6225998541642112797866783931122498833704283479859729828574920192863960876",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476822555_XDQ2WEPfq6BSBHCH9ajP6LRRu9VxfSeB561Vq2pZE4pnUEkKQtXhyRFuDo5AdRXDjkRVqVgiTDQYqyhnDRQMHHQ_20_1796269048",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476822555,
+        "block_timestamp": "2026-12-03T03:37:15Z",
+        "tx_hash": "XDQ2WEPfq6BSBHCH9ajP6LRRu9VxfSeB561Vq2pZE4pnUEkKQtXhyRFuDo5AdRXDjkRVqVgiTDQYqyhnDRQMHHQ",
+        "tx_from_address": "Evosp8prGdAQ4c3LsX4A9xHszJENmbJ6CWrGX2AAZQye",
+        "kind": "sell",
+        "from_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "to_token_address": "So11111111111111111111111111111111111111112",
+        "from_token_amount": "356855.825145",
+        "to_token_amount": "0.02762",
+        "price_from_in_usd": "0.00000549893080283139233757918631603217871707474846877343944869428227",
+        "price_to_in_usd": "71.047266077467559569025595165623467239843982611",
+        "price_from_in_currency_token": "0.0000000773982041312546",
+        "price_to_in_currency_token": "1.0",
+        "volume_in_usd": "1.96232548905965381493605092458535587845381686546747100052349199230439367915",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476822554_5bdU12LgVPB6CN3RkyG6b9Badozf7i6PJvSN8PJGcmmA4GZvvmBXCrGPfL5A5Jv8HFLQadMjfyD9z6ahjqhWNKZf_20_1796269047",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476822554,
+        "block_timestamp": "2026-12-03T03:37:15Z",
+        "tx_hash": "5bdU12LgVPB6CN3RkyG6b9Badozf7i6PJvSN8PJGcmmA4GZvvmBXCrGPfL5A5Jv8HFLQadMjfyD9z6ahjqhWNKZf",
+        "tx_from_address": "E13gvhbM6PH8R1JBfRbmN81wYzjnvRkmSqyzuR1WGRgx",
+        "kind": "sell",
+        "from_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "to_token_address": "So11111111111111111111111111111111111111112",
+        "from_token_amount": "1780339.631787",
+        "to_token_amount": "0.13825313",
+        "price_from_in_usd": "0.00000551721097083222745101439077228498221437838484954534061325122428",
+        "price_to_in_usd": "71.047283691173171057591128332353509488843982611",
+        "price_from_in_currency_token": "0.0000000776554807473615",
+        "price_to_in_currency_token": "1.0",
+        "volume_in_usd": "9.82250934830264461709199404716797580017625758013133110175718140758215418836",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476821776_PNqDnp61zMvgjVj7t6yCGYkUdWNUzpwUo4zR5QPCHaiVHPfHzsXFCkibatyxJckn5bhKDaAsD1rYJyjMwzznBNg_30_1796268875",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476821776,
+        "block_timestamp": "2026-12-03T03:34:27Z",
+        "tx_hash": "PNqDnp61zMvgjVj7t6yCGYkUdWNUzpwUo4zR5QPCHaiVHPfHzsXFCkibatyxJckn5bhKDaAsD1rYJyjMwzznBNg",
+        "tx_from_address": "Evosp8prGdAQ4c3LsX4A9xHszJENmbJ6CWrGX2AAZQye",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.027773131",
+        "to_token_amount": "356855.825145",
+        "price_from_in_usd": "71.091019891170433043627620264285188902710111657",
+        "price_to_in_usd": "0.00000553282325588722727509100311631072429734265996091156943731759193",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000778273158038405",
+        "volume_in_usd": "1.974420208361082180247398612818247172754714186074488067",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476821775_49coEsY4gAXe91WoCCv2kqgnuuyDEeYbcjQxWezFrFYZJPhwLZ1ruWyTxc1pub9fPQaMtCw6M4U9RWjmUDYp4qur_30_1796268875",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476821775,
+        "block_timestamp": "2026-12-03T03:34:27Z",
+        "tx_hash": "49coEsY4gAXe91WoCCv2kqgnuuyDEeYbcjQxWezFrFYZJPhwLZ1ruWyTxc1pub9fPQaMtCw6M4U9RWjmUDYp4qur",
+        "tx_from_address": "E13gvhbM6PH8R1JBfRbmN81wYzjnvRkmSqyzuR1WGRgx",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.138100001",
+        "to_token_amount": "1780339.631787",
+        "price_from_in_usd": "71.091019891170433043627620264285188902710111657",
+        "price_to_in_usd": "0.00000551449270845431733598850366129548403252074744624587836783613358",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000775694696305689",
+        "volume_in_usd": "9.817669918061656694495407402125404851749455322541811657",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476821469_66opBVHUNZvCT4Bfi4Qx3Z2GdorpFBuozoAaTMNddzgPj8kMRQh1tJ9kMsWvG4tpbyfboFjKGCYYUkiq82ZQYEUG_20_1796268804",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476821469,
+        "block_timestamp": "2026-12-03T03:33:20Z",
+        "tx_hash": "66opBVHUNZvCT4Bfi4Qx3Z2GdorpFBuozoAaTMNddzgPj8kMRQh1tJ9kMsWvG4tpbyfboFjKGCYYUkiq82ZQYEUG",
+        "tx_from_address": "7bnZ3dXUkT3LSrxPGkcoNWRbf6vYJ696MUpQHj6TNiPW",
+        "kind": "sell",
+        "from_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "to_token_address": "So11111111111111111111111111111111111111112",
+        "from_token_amount": "708651.966048",
+        "to_token_amount": "0.054878334",
+        "price_from_in_usd": "0.0000055060541188098284956452713131420344264995319189547804152664903",
+        "price_to_in_usd": "71.100483415937392795938669328126128133194903382",
+        "price_from_in_currency_token": "0.0000000774404596745067",
+        "price_to_in_currency_token": "1.0",
+        "volume_in_usd": "3.9018760764612731412647157224524773566093934449190353384867242249477213344",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476808275_4eY2Y6Ynkkhq7vJSDhmsWQ3sYNwiF6gxA6gBaLezEZKVRducSJ4ZgMBxTXr21eEtMC4HsdMoU9mnRkjjf9P1avMh_62_1796265979",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476808275,
+        "block_timestamp": "2026-12-03T02:46:07Z",
+        "tx_hash": "4eY2Y6Ynkkhq7vJSDhmsWQ3sYNwiF6gxA6gBaLezEZKVRducSJ4ZgMBxTXr21eEtMC4HsdMoU9mnRkjjf9P1avMh",
+        "tx_from_address": "GNRCg3H8aev964cMmYsT6jiRQEqgdKsTE7QJkveKZUHY",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.00908926",
+        "to_token_amount": "117263.344291",
+        "price_from_in_usd": "71.082861457504351166582206780428546281203650454",
+        "price_to_in_usd": "0.00000550974060340545511755863600224269309283038360104365701692920522",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000775115195200654",
+        "volume_in_usd": "0.64609060933123599888436898880107796857189309192552404",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476808270_4SX21ymsL9QyQj8yyJs5Y9sgEXVoUdwDHdbiky7gCicaNzQqLYvyMf4cE9gNYXG7PTHKjW93FCNZ5PA7wv2YC6Ht_0_1796265979",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476808270,
+        "block_timestamp": "2026-12-03T02:46:06Z",
+        "tx_hash": "4SX21ymsL9QyQj8yyJs5Y9sgEXVoUdwDHdbiky7gCicaNzQqLYvyMf4cE9gNYXG7PTHKjW93FCNZ5PA7wv2YC6Ht",
+        "tx_from_address": "8pdLwsPATC5mdrmEsJ1UDAN5ndioYKPTCpwpvZ7ec61i",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.009298596",
+        "to_token_amount": "120008.212844",
+        "price_from_in_usd": "71.084963543714488968835658243584997972513669116",
+        "price_to_in_usd": "0.00000550787601951008136167558940189930835747638724000956987048403652",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000774829970352725",
+        "volume_in_usd": "0.660990357667729301182695832686677518971565470002363163486330884",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476806936_57EV9uX4opgKFWL9kPA7hdqX4NmzBW1mhyPks5dUEEyjcQoct2ufcQoRfSgT6uBmgm6KHt1MXYMvYpXKFqRqDA54_20_1796265693",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476806936,
+        "block_timestamp": "2026-12-03T02:41:20Z",
+        "tx_hash": "57EV9uX4opgKFWL9kPA7hdqX4NmzBW1mhyPks5dUEEyjcQoct2ufcQoRfSgT6uBmgm6KHt1MXYMvYpXKFqRqDA54",
+        "tx_from_address": "CLxzf5DJxXDdUG5gw9mksAiXZkxMhZ8Zexx7h8Qy2nWt",
+        "kind": "sell",
+        "from_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "to_token_address": "So11111111111111111111111111111111111111112",
+        "from_token_amount": "64439.598788",
+        "to_token_amount": "0.004992542",
+        "price_from_in_usd": "0.00000551156918786459533533531006798693824413261083419309072377527984",
+        "price_to_in_usd": "71.138772024010531022340400790010883875274729818",
+        "price_from_in_currency_token": "0.0000000774763048482809",
+        "price_to_in_currency_token": "1.0",
+        "volume_in_usd": "0.35516330715829752187898370023065530327643863722234475796176356556202483392",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476806111_2hrurakw416bHYXBpSwkgUCSTcHrVkPBKW6ZawRWbqp1JDwehaaEbVwLSznC4KexCH9kvrvyJcDnRVxwhNp6MgGL_30_1796265502",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476806111,
+        "block_timestamp": "2026-12-03T02:38:20Z",
+        "tx_hash": "2hrurakw416bHYXBpSwkgUCSTcHrVkPBKW6ZawRWbqp1JDwehaaEbVwLSznC4KexCH9kvrvyJcDnRVxwhNp6MgGL",
+        "tx_from_address": "7bnZ3dXUkT3LSrxPGkcoNWRbf6vYJ696MUpQHj6TNiPW",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.177777777",
+        "to_token_amount": "2302575.281976",
+        "price_from_in_usd": "71.024522073029437154616317228154615540605136173",
+        "price_to_in_usd": "0.00000548367809967753073556612263458091732519392828441156883855677921",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000772082365304628",
+        "volume_in_usd": "12.626581646630604992908894164748129363098434343618227421",
+        "is_anomalous": false
+      }
+    },
+    {
+      "id": "solana_476805781_5VPKHTprxtiL7gtEVG1Jv2brPPw4t3mZYcbSs6ztVGuA6HVvb4b8NCcUMc7QakdJ9Kzeq2qSrAcjS7R6qqPqV7Y4_41_1796265431",
+      "type": "trade",
+      "attributes": {
+        "block_number": 476805781,
+        "block_timestamp": "2026-12-03T02:37:09Z",
+        "tx_hash": "5VPKHTprxtiL7gtEVG1Jv2brPPw4t3mZYcbSs6ztVGuA6HVvb4b8NCcUMc7QakdJ9Kzeq2qSrAcjS7R6qqPqV7Y4",
+        "tx_from_address": "J9NrdhMvwFjrsjLEAgqigv1kdZoedV75RPuHkX9EQ35p",
+        "kind": "buy",
+        "from_token_address": "So11111111111111111111111111111111111111112",
+        "to_token_address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "from_token_amount": "0.009777777",
+        "to_token_amount": "127119.009245",
+        "price_from_in_usd": "71.077291315579310145800414863601833551160101751",
+        "price_to_in_usd": "0.00000546714380780234738811528186456746409945684511466039701597380176",
+        "price_from_in_currency_token": "1.0",
+        "price_to_in_currency_token": "0.0000000769182914347218",
+        "volume_in_usd": "0.694977904247771120419473943043784145254361566218587527",
+        "is_anomalous": false
+      }
+    }
+  ]
+}

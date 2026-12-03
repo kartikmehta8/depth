@@ -1,0 +1,62 @@
+{
+  "data": {
+    "id": "solana_3teWkCgy2JN8FsNmCZJq22nSqpLZPRS9YyhX4Evxpump",
+    "type": "token",
+    "attributes": {
+      "address": "3teWkCgy2JN8FsNmCZJq22nSqpLZPRS9YyhX4Evxpump",
+      "name": "Sukicoin",
+      "symbol": "Suki",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/fwkdom9ypl5o0lx8maih3ipo9tzf",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/64tphk2vnns15tyr2xl12z7xuh72",
+        "small": "https://assets.geckoterminal.com/fbunlqv4jnmp9ce8q5bfwrbqppyn",
+        "large": "https://assets.geckoterminal.com/fwkdom9ypl5o0lx8maih3ipo9tzf"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [
+        "https://knowyourmeme.com/sensitive/memes/doge"
+      ],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "comethankme12/status/2126246790957564046",
+      "description": "Deployed using https://j7tracker.io",
+      "gt_score": 19.92207792207792,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 64,
+        "creation": 0,
+        "info": 60,
+        "holders": 25
+      },
+      "gt_verified": false,
+      "categories": [],
+      "gt_category_ids": [],
+      "holders": {
+        "count": 23,
+        "distribution_percentage": {
+          "top_10": "98.3283",
+          "11_20": "0.0195",
+          "21_40": "0.0",
+          "rest": "1.6522"
+        },
+        "last_updated": "2026-12-03T18:52:25Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "9P1VK9hHDNapdrPjJomB5AiyZYo9mXCWPFL8rdJZXF7w",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100,
+        "completed": true,
+        "completed_at": "2026-12-03T09:09:56.000Z",
+        "migrated_destination_pool_address": "F1Nf1sxuQdMMqRUaZKwqwb6amYHxH8EfZfscXR3gedE6"
+      }
+    }
+  }
+}

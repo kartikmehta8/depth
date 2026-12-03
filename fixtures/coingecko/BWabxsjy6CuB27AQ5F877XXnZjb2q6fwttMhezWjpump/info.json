@@ -1,0 +1,66 @@
+{
+  "data": {
+    "id": "solana_BWabxsjy6CuB27AQ5F877XXnZjb2q6fwttMhezWjpump",
+    "type": "token",
+    "attributes": {
+      "address": "BWabxsjy6CuB27AQ5F877XXnZjb2q6fwttMhezWjpump",
+      "name": "Santa Claudia",
+      "symbol": "S-CLAUDIA",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/cd4xd731cw8c6mnsj84gsc65xhx2",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/t5wnu17x6olqg2c5nm70l82jvc7q",
+        "small": "https://assets.geckoterminal.com/f9gchfar4kxgrv82f49ex77nzcrq",
+        "large": "https://assets.geckoterminal.com/cd4xd731cw8c6mnsj84gsc65xhx2"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [
+        "https://santaclaudia.site"
+      ],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": "s_claudia_coin",
+      "twitter_handle": "s_claudia_coin",
+      "description": "Claudia is a viral AI star. This season, she’s trading the algorithm for the North Pole and bringing main-character energy to Solana.\n",
+      "gt_score": 75.32467532467533,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 100,
+        "creation": 0,
+        "info": 80,
+        "holders": 93.75
+      },
+      "gt_verified": false,
+      "categories": [
+        "Pump Fun"
+      ],
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "holders": {
+        "count": 10110,
+        "distribution_percentage": {
+          "top_10": "30.032",
+          "11_20": "16.3903",
+          "21_40": "15.8135",
+          "rest": "37.7642"
+        },
+        "last_updated": "2026-12-03T18:52:59Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "FcSCwPNo9jEi6T2hpJyS6Qyf7gnbCQBMRp9j4EQq4G58",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100,
+        "completed": true,
+        "completed_at": "2026-12-03T01:29:56.000Z",
+        "migrated_destination_pool_address": "DTa2dU78o4giffvDbNBavcQcBto9a5roAwiY5d8USDuo"
+      }
+    }
+  }
+}

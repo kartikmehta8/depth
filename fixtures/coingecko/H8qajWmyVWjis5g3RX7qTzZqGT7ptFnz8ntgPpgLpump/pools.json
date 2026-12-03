@@ -1,0 +1,341 @@
+{
+  "data": [
+    {
+      "id": "solana_BpKmRtLnAgkDfgXaYZBU31rCBiJcJp799MfQZxvN5Yn3",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000001327753267",
+        "base_token_price_native_currency": "0.0000000197368542676001",
+        "quote_token_price_usd": "67.273598570254515304367777802373009999668917773",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000001973685427",
+        "quote_token_price_base_token": "50666635.4446156",
+        "address": "BpKmRtLnAgkDfgXaYZBU31rCBiJcJp799MfQZxvN5Yn3",
+        "name": "PENDINK / SOL",
+        "pool_created_at": "2026-12-03T08:40:48Z",
+        "token_price_usd": "0.000001327753267",
+        "fdv_usd": "1283.434449551",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "-96.78",
+          "h24": "-95.18"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m15": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "h6": {
+            "buys": 22113,
+            "sells": 26155,
+            "buyers": 4546,
+            "sellers": 4449,
+            "unique_traders": 4738
+          },
+          "h24": {
+            "buys": 46718,
+            "sells": 48127,
+            "buyers": 4763,
+            "sellers": 4675,
+            "unique_traders": 4826
+          }
+        },
+        "volume_usd": {
+          "m5": "0.01320648014",
+          "m15": "0.01320648014",
+          "m30": "0.01320648014",
+          "h1": "0.01320648014",
+          "h6": "90365.479971326",
+          "h24": "140385.998599504"
+        },
+        "reserve_in_usd": "1381.9859"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_4sBEwQvFv6TvwqLF3QcZ5CWey8rMCLeNeN8kk54sC6qq",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00003897258697",
+        "base_token_price_native_currency": "0.000000609887300235429",
+        "quote_token_price_usd": "63.443940971444111500866618234197546714890891951",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.0000006098873002",
+        "quote_token_price_base_token": "1639647.19320107",
+        "address": "4sBEwQvFv6TvwqLF3QcZ5CWey8rMCLeNeN8kk54sC6qq",
+        "name": "PENDINK / SOL",
+        "pool_created_at": "2026-12-03T08:41:23Z",
+        "token_price_usd": "0.00003897258697",
+        "fdv_usd": "37671.7285873721",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "28.46"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 967,
+            "sells": 1741,
+            "buyers": 601,
+            "sellers": 493,
+            "unique_traders": 618
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "62902.0221813055"
+        },
+        "reserve_in_usd": "0.000000344283052150268"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_HJu4HcxKenQKMQFb5E5kqMWRKVboXzTTeZi3a3UH19Bj",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000004279234958",
+        "base_token_price_native_currency": "0.0000000639709966056275",
+        "quote_token_price_usd": "66.891830018874460480981425239746350849825737462",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000006397099661",
+        "quote_token_price_base_token": "15632084.1171955",
+        "address": "HJu4HcxKenQKMQFb5E5kqMWRKVboXzTTeZi3a3UH19Bj",
+        "name": "PENDINK / SOL",
+        "pool_created_at": "2026-12-03T08:40:48Z",
+        "token_price_usd": "0.000004279234958",
+        "fdv_usd": "4136.3992085889",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "0"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 12,
+            "sells": 0,
+            "buyers": 3,
+            "sellers": 0,
+            "unique_traders": 3
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "5686.2166992233"
+        },
+        "reserve_in_usd": "0.0"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    },
+    {
+      "id": "solana_H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+      "type": "token",
+      "attributes": {
+        "address": "H8qajWmyVWjis5g3RX7qTzZqGT7ptFnz8ntgPpgLpump",
+        "name": "Pending Ink",
+        "symbol": "PENDINK",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/y0oiphe8op911y9jq5u0jyb39i19",
+        "coingecko_coin_id": null
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "pump-fun",
+      "type": "dex",
+      "attributes": {
+        "name": "Pump.fun"
+      }
+    }
+  ]
+}

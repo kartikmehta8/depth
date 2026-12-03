@@ -1,0 +1,242 @@
+{
+  "data": [
+    {
+      "id": "solana_BPWKN3UFhjHoTQsXRexFP5cbN72eQeSzqp49eqoK5TSe",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000001355227829",
+        "base_token_price_native_currency": "0.0000000204247416265872",
+        "quote_token_price_usd": "67.205454471634607530465096777581472150529736505",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000002042474163",
+        "quote_token_price_base_token": "48960227.6632124",
+        "address": "BPWKN3UFhjHoTQsXRexFP5cbN72eQeSzqp49eqoK5TSe",
+        "name": "Epstein Files / SOL",
+        "pool_created_at": "2026-12-03T03:40:37Z",
+        "token_price_usd": "0.000001355227829",
+        "fdv_usd": "1298.3389285298",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "-1.63",
+          "h1": "-1.63",
+          "h6": "-98.06",
+          "h24": "-95.71"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 1,
+            "buyers": 0,
+            "sellers": 1,
+            "unique_traders": 1
+          },
+          "m30": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 2
+          },
+          "h1": {
+            "buys": 1,
+            "sells": 1,
+            "buyers": 1,
+            "sellers": 1,
+            "unique_traders": 2
+          },
+          "h6": {
+            "buys": 777,
+            "sells": 1382,
+            "buyers": 417,
+            "sellers": 706,
+            "unique_traders": 707
+          },
+          "h24": {
+            "buys": 41378,
+            "sells": 37246,
+            "buyers": 1043,
+            "sellers": 1010,
+            "unique_traders": 1090
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "1.8439794291",
+          "m30": "3.7211959252",
+          "h1": "3.7211959252",
+          "h6": "11671.6765981482",
+          "h24": "241722.334511988"
+        },
+        "reserve_in_usd": "1430.9751"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pumpswap",
+            "type": "dex"
+          }
+        }
+      }
+    },
+    {
+      "id": "solana_51vee6uRGzTjAMbbNizgsgy8tX2t7isUphzKukX4WGp8",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.000007192618965",
+        "base_token_price_native_currency": "0.0000000770802550471615",
+        "quote_token_price_usd": "71.119087163883445154372278433301110191555152571",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000007708025505",
+        "quote_token_price_base_token": "12973491.0631543",
+        "address": "51vee6uRGzTjAMbbNizgsgy8tX2t7isUphzKukX4WGp8",
+        "name": "Epstein Files / SOL",
+        "pool_created_at": "2026-12-03T02:28:20Z",
+        "token_price_usd": "0.000007192618965",
+        "fdv_usd": "6890.6917350063",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "0",
+          "m15": "0",
+          "m30": "0",
+          "h1": "0",
+          "h6": "0",
+          "h24": "31.42"
+        },
+        "transactions": {
+          "m5": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m15": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "m30": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h1": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h6": {
+            "buys": 0,
+            "sells": 0,
+            "buyers": 0,
+            "sellers": 0,
+            "unique_traders": 0
+          },
+          "h24": {
+            "buys": 119,
+            "sells": 90,
+            "buyers": 94,
+            "sellers": 31,
+            "unique_traders": 103
+          }
+        },
+        "volume_usd": {
+          "m5": "0.0",
+          "m15": "0.0",
+          "m30": "0.0",
+          "h1": "0.0",
+          "h6": "0.0",
+          "h24": "11180.1138619621"
+        },
+        "reserve_in_usd": "0.0"
+      },
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+            "type": "token"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_So11111111111111111111111111111111111111112",
+            "type": "token"
+          }
+        },
+        "dex": {
+          "data": {
+            "id": "pump-fun",
+            "type": "dex"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "pumpswap",
+      "type": "dex",
+      "attributes": {
+        "name": "PumpSwap"
+      }
+    },
+    {
+      "id": "solana_GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+      "type": "token",
+      "attributes": {
+        "address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+        "name": "Epstein Files 2.0",
+        "symbol": "Epstein Files",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/l3ghtfcjlbwpemahuxiwd0og143k",
+        "coingecko_coin_id": null
+      }
+    },
+    {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token",
+      "attributes": {
+        "address": "So11111111111111111111111111111111111111112",
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "decimals": 9,
+        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+        "coingecko_coin_id": "wrapped-solana"
+      }
+    },
+    {
+      "id": "pump-fun",
+      "type": "dex",
+      "attributes": {
+        "name": "Pump.fun"
+      }
+    }
+  ]
+}

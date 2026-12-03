@@ -1,0 +1,64 @@
+{
+  "data": {
+    "id": "solana_GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+    "type": "token",
+    "attributes": {
+      "address": "GiebZgFyrS29h5nhPbjaW9vh9oNkjh4nLVzef2Jupump",
+      "name": "Epstein Files 2.0",
+      "symbol": "Epstein Files",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/l3ghtfcjlbwpemahuxiwd0og143k",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/dycqqnz0k24fkxp5itc8xsf9p16a",
+        "small": "https://assets.geckoterminal.com/xx0rlrg3sylm51cn8d1ffkb7g5xs",
+        "large": "https://assets.geckoterminal.com/l3ghtfcjlbwpemahuxiwd0og143k"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": "cnn/status/2128175139950821481",
+      "description": "One bill. Unanimous Senate approval. One signature away? $EF2 is a meme inspired by the latest Epstein files transparency bill. The world is watching. What happens next?",
+      "gt_score": 44.76872727272727,
+      "gt_score_details": {
+        "pool": 42.857,
+        "transaction": 64,
+        "creation": 0,
+        "info": 40,
+        "holders": 51.25
+      },
+      "gt_verified": false,
+      "categories": [
+        "Pump Fun"
+      ],
+      "gt_category_ids": [
+        "pump-fun"
+      ],
+      "holders": {
+        "count": 97,
+        "distribution_percentage": {
+          "top_10": "99.7968",
+          "11_20": "0.0993",
+          "21_40": "0.0771",
+          "rest": "0.0268"
+        },
+        "last_updated": "2026-12-03T18:54:29Z"
+      },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "89wzUySE3KXcSob7qHvGdXMrSC3q15sEQFwi5ScqrbC1",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 100,
+        "completed": true,
+        "completed_at": "2026-12-03T03:40:39.000Z",
+        "migrated_destination_pool_address": "BPWKN3UFhjHoTQsXRexFP5cbN72eQeSzqp49eqoK5TSe"
+      }
+    }
+  }
+}
