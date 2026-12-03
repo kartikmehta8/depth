@@ -49,3 +49,28 @@ test("every recorded token has a finite, non-decreasing exit curve", () => {
     }
   }
 });
+
+test("JUP buy and sell curves match because the virtual pool is balanced", () => {
+  const mint = "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN";
+  const poolsPayload = JSON.parse(
+    readFileSync(path.join(FIXTURE_ROOT, mint, "pools.json"), "utf8"),
+  ) as unknown;
+  const inputs: DepthPoolInput[] = parsePools(poolsPayload, mint, mint).map(
+    (pool) => ({
+      address: pool.address,
+      dexId: pool.dexId,
+      reserveUsd: pool.reserveUsd,
+      priceUsd: pool.tokenPriceUsd,
+    }),
+  );
+  const sell = computeDepth(inputs, { sizeUsd: 250_000, side: "sell" });
+  const buy = computeDepth(inputs, { sizeUsd: 250_000, side: "buy" });
+  const sellPoint = sell.exitCurve.find((point) => point.sizeUsd === 250_000);
+
+  expect(buy.exitCostBps).toBe(sell.exitCostBps);
+  expect(buy.exitCurve).toEqual(sell.exitCurve);
+  expect(sellPoint?.costBps).toBe(sell.exitCostBps);
+  expect(sellPoint?.costBps).toBeGreaterThan(
+    sell.exitCurve.find((point) => point.sizeUsd === 100_000)?.costBps ?? 0,
+  );
+});

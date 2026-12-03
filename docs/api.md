@@ -106,7 +106,9 @@ type DepthReport = {
 };
 ```
 
-`token` has `symbol` and `mint` only. `symbol` is plain text: control characters removed, 16 characters max. Treat it as untrusted.
+`exitCurve` always includes the requested size. That point's `costBps` equals `exitCostBps`. Sizes through $100,000 stay on every curve. A larger query also includes $250,000, $500,000, and $1,000,000 up to the query. Buy and sell share this curve: the virtual pool is balanced, so the impact in basis points matches.
+
+`token` has `symbol` and `mint` only. `symbol` is plain text: C0 controls, DEL, and Unicode format characters (category Cf, including bidi overrides and zero-width marks) are removed, then the symbol is capped at 16 characters. Treat it as untrusted.
 
 `excludedReason` is `LOW_RESERVE`, `PRICE_DEVIATION`, or `INVALID_RESERVE`. No other codes.
 

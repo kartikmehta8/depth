@@ -3,7 +3,19 @@
  * `/openapi.json`, `/llms.txt`, and `/docs` all read this object.
  */
 
+import { formatUsd } from "@/lib/format";
 import { DEPTH_QUERY_PARAMETERS } from "@/lib/http/parse-depth-query";
+
+/** Error rows for `/docs`, `/llms.txt`, and `/openapi.json`. Two 503s stay separate. */
+export const depthApiErrors = [
+  { status: "400", code: "INVALID_QUERY" },
+  { status: "402", code: "Payment required" },
+  { status: "404", code: "TOKEN_NOT_FOUND" },
+  { status: "422", code: "NO_LIQUIDITY" },
+  { status: "429", code: "RATE_LIMITED" },
+  { status: "503", code: "UPSTREAM_UNAVAILABLE" },
+  { status: "503", code: "PAYMENTS_NOT_CONFIGURED" },
+] as const;
 
 /** Query parameters for GET /api/v1/depth, in the order the parser accepts them. */
 export const depthQueryParameters = DEPTH_QUERY_PARAMETERS.map((name) => ({
@@ -29,14 +41,7 @@ export const openApiDocument = {
         operationId: "getDepth",
         summary: "Paid depth report",
         parameters: depthQueryParameters,
-        responses: {
-          "200": { description: "DepthReport" },
-          "400": { description: "INVALID_QUERY" },
-          "402": { description: "Payment required" },
-          "404": { description: "TOKEN_NOT_FOUND" },
-          "422": { description: "NO_LIQUIDITY" },
-          "503": { description: "Upstream or payments unavailable" },
-        },
+        responses: depthResponses(),
       },
     },
     "/api/v1/signer": {
@@ -74,7 +79,8 @@ export function llmsText(siteUrl: string): string {
     "",
     "## Paid API",
     "",
-    `- [Depth report](${origin}/api/v1/depth): query ${params}. size_usd defaults to 1000. size is an alias. side defaults to sell. Payment is x402 USDC on Solana. Price is X402_PRICE_USD, default $0.01.`,
+    `- [Depth report](${origin}/api/v1/depth): query ${params}. size_usd defaults to 1000. size is an alias. side defaults to sell. Payment is x402 USDC on Solana. ${paidCallCostSentence(0.01)} Set X402_PRICE_USD to change it.`,
+    `- Errors: ${depthApiErrors.map((error) => `${error.status} ${error.code}`).join(", ")}.`,
     "",
     "## MCP",
     "",
@@ -85,6 +91,37 @@ export function llmsText(siteUrl: string): string {
     `- [Signer](${origin}/api/v1/signer): Ed25519 public key.`,
     "",
   ].join("\n");
+}
+
+/**
+ * Price sentence for the docs header. It names the call once.
+ *
+ * @param priceUsd Price per paid call.
+ * @returns A sentence such as "Each paid call costs $0.01."
+ */
+export function paidCallCostSentence(priceUsd: number): string {
+  return `Each paid call costs ${formatUsd(priceUsd)}.`;
+}
+
+/**
+ * Collapses error rows into one OpenAPI response per status.
+ * The 503 description names both codes. The docs page lists them separately.
+ *
+ * @returns Response objects keyed by HTTP status, including 200.
+ */
+function depthResponses(): Record<string, { description: string }> {
+  const responses: Record<string, { description: string }> = {
+    "200": { description: "DepthReport" },
+  };
+  for (const error of depthApiErrors) {
+    const current = responses[error.status];
+    responses[error.status] = {
+      description: current
+        ? `${current.description}. ${error.code}`
+        : error.code,
+    };
+  }
+  return responses;
 }
 
 /**

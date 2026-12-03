@@ -6,10 +6,15 @@
 /** Fee taken before the constant-product swap, in basis points. */
 export const DEFAULT_FEE_BPS = 25;
 
-/** Sizes, in USD, for the published exit curve. */
+/** Sizes, in USD, published for every curve through $100,000. */
 export const EXIT_CURVE_SIZES_USD = [
   100, 500, 1_000, 5_000, 10_000, 50_000, 100_000,
 ] as const;
+
+/** Round sizes added once the requested trade passes $100,000. */
+const EXTENDED_CURVE_SIZES_USD = [250_000, 500_000, 1_000_000] as const;
+
+const CURVE_FLOOR_USD = 100_000;
 
 const BPS_SCALE = 10_000;
 const MAX_COST_BPS = 9_999;
@@ -40,6 +45,29 @@ export function exitCostBps(
     return MAX_COST_BPS;
   }
   return Math.min(MAX_COST_BPS, Math.max(0, rawBps));
+}
+
+/**
+ * Builds the curve sizes for one query.
+ * Queries at or below $100,000 keep the standard grid.
+ * Larger queries add the round steps up to that size, then the exact size
+ * when it is not already a step. The point at `sizeUsd` is priced with
+ * `exitCostBps`, so the chart and the headline match.
+ *
+ * @param sizeUsd Requested trade size in USD.
+ * @returns Sizes in ascending order, with no duplicates.
+ * @throws {RangeError} When `sizeUsd` is not a positive finite number.
+ */
+export function exitCurveSizes(sizeUsd: number): number[] {
+  assertSizeUsd(sizeUsd);
+  const cover = Math.max(sizeUsd, CURVE_FLOOR_USD);
+  const sizes = new Set<number>(
+    [...EXIT_CURVE_SIZES_USD, ...EXTENDED_CURVE_SIZES_USD].filter(
+      (size) => size <= cover,
+    ),
+  );
+  sizes.add(sizeUsd);
+  return [...sizes].sort((left, right) => left - right);
 }
 
 /**
