@@ -99,6 +99,12 @@ test("sanitizeSymbol drops controls and extra characters", () => {
   expect(sanitizeSymbol("AB\u0007C")).toBe("ABC");
 });
 
+test("sanitizeSymbol strips bidi and zero-width format characters", () => {
+  expect(sanitizeSymbol("\u202EDSU\u200BX")).toBe("DSUX");
+  expect(sanitizeSymbol("\uFEFFAB\u2066C\u00ADD")).toBe("ABCD");
+  expect(sanitizeSymbol(`\u202E${"A".repeat(20)}`)).toBe("A".repeat(16));
+});
+
 test("an unknown mint is TOKEN_NOT_FOUND", async () => {
   process.env.COINGECKO_API_KEY = "cg-test-key";
   vi.stubGlobal(

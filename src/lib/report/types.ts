@@ -4,9 +4,13 @@
 
 import { z } from "zod";
 
-/** Strips control characters and caps a symbol at 16 characters. */
+/**
+ * Strips controls and Unicode format characters, then caps a symbol at 16.
+ * Format characters include bidi overrides and zero-width marks. They are
+ * removed before the cap so they cannot hide or reorder the visible text.
+ */
 export function sanitizeSymbol(symbol: string): string {
-  return symbol.replace(/[\u0000-\u001F\u007F]/g, "").slice(0, 16);
+  return symbol.replace(/[\u0000-\u001F\u007F\p{Cf}]/gu, "").slice(0, 16);
 }
 
 const poolSchema = z.object({

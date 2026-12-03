@@ -6,7 +6,12 @@ import { expect, test } from "vitest";
 
 import { GET as llmsRoute } from "@/app/llms.txt/route";
 import { GET as openApiRoute } from "@/app/openapi.json/route";
-import { llmsText, openApiDocument } from "@/lib/docs/openapi";
+import {
+  depthApiErrors,
+  llmsText,
+  openApiDocument,
+  paidCallCostSentence,
+} from "@/lib/docs/openapi";
 import { DEPTH_QUERY_PARAMETERS } from "@/lib/http/parse-depth-query";
 
 test("documents every depth query parameter the parser accepts", () => {
@@ -41,6 +46,26 @@ test("/llms.txt links the paid endpoint and the MCP URL", async () => {
   expect(response.headers.get("content-type")).toContain("text/plain");
   expect(text).toContain("http://localhost:3000/api/v1/depth");
   expect(text).toContain("http://localhost:3000/api/mcp");
+});
+
+test("lists 429 and both 503 codes as separate errors", () => {
+  const codes = depthApiErrors.map((error) => `${error.status} ${error.code}`);
+  const responses = openApiDocument.paths["/api/v1/depth"].get.responses;
+
+  expect(codes).toContain("429 RATE_LIMITED");
+  expect(codes.filter((code) => code.startsWith("503"))).toEqual([
+    "503 UPSTREAM_UNAVAILABLE",
+    "503 PAYMENTS_NOT_CONFIGURED",
+  ]);
+  expect(responses["429"]?.description).toBe("RATE_LIMITED");
+  expect(responses["503"]?.description).toContain("UPSTREAM_UNAVAILABLE");
+  expect(responses["503"]?.description).toContain("PAYMENTS_NOT_CONFIGURED");
+  expect(llmsText("https://depth.example")).toContain("429 RATE_LIMITED");
+});
+
+test("the price sentence names the call once", () => {
+  expect(paidCallCostSentence(0.01)).toBe("Each paid call costs $0.01.");
+  expect(paidCallCostSentence(0.01)).not.toContain("per call");
 });
 
 test("llms.txt names the paid endpoint and the MCP URL", () => {

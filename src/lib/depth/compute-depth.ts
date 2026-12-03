@@ -8,9 +8,9 @@
 
 import { selectPools } from "@/lib/depth/aggregate";
 import {
-  EXIT_CURVE_SIZES_USD,
   assertSizeUsd,
   exitCostBps,
+  exitCurveSizes,
 } from "@/lib/depth/exit-cost";
 import { manipulationCostUsd } from "@/lib/depth/manipulation";
 import { modelFor } from "@/lib/depth/pool-models";
@@ -26,7 +26,7 @@ import {
  *
  * @param pools Pools for one mint. Each price is that mint's USD price.
  * @param query.sizeUsd Trade size in USD.
- * @param query.side `buy` or `sell`. The model is symmetric.
+ * @param query.side `buy` or `sell`. Both sides use the same curve: the virtual pool is balanced, so a USD buy and a USD sell have the same impact.
  * @returns Costs, the curve, and which pools were included.
  * @throws {RangeError} When `sizeUsd` is not a positive finite number, or `side` is not buy or sell.
  * @throws {NoLiquidityError} When no pool survives the filters.
@@ -47,7 +47,7 @@ export function computeDepth(
     (sum, pool) => sum + pool.reserveUsd,
     0,
   );
-  const exitCurve = EXIT_CURVE_SIZES_USD.map((sizeUsd) => ({
+  const exitCurve = exitCurveSizes(query.sizeUsd).map((sizeUsd) => ({
     sizeUsd,
     costBps: exitCostBps(totalLiquidityUsd, sizeUsd),
   }));

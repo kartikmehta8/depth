@@ -7,11 +7,11 @@ import type { Metadata } from "next";
 
 import { PageShell } from "@/components/SiteChrome";
 import {
+  depthApiErrors,
   depthQueryParameters,
   llmsText,
-  openApiDocument,
+  paidCallCostSentence,
 } from "@/lib/docs/openapi";
-import { formatUsd } from "@/lib/format";
 import { readPublicCopy } from "@/lib/public-copy";
 
 export const dynamic = "force-dynamic";
@@ -102,10 +102,6 @@ function sectionsFromLlms(source: string): {
 export default function DocsPage() {
   const { siteUrl, priceUsd } = readPublicCopy();
   const parsed = sectionsFromLlms(llmsText(siteUrl));
-  const responses = openApiDocument.paths["/api/v1/depth"].get.responses;
-  const errorItems = Object.entries(responses).filter(
-    ([status]) => status !== "200",
-  );
   const toc = [
     ...parsed.sections.map((section) => ({
       href: `#${section.id}`,
@@ -139,7 +135,7 @@ export default function DocsPage() {
           <header className="stack">
             <h1 className="page-title">Docs</h1>
             <p>{parsed.quote}</p>
-            <p>Each paid call costs {formatUsd(priceUsd)} per call.</p>
+            <p>{paidCallCostSentence(priceUsd)}</p>
           </header>
           {parsed.sections.map((section) => (
             <section key={section.id} id={section.id} className="stack">
@@ -169,9 +165,9 @@ export default function DocsPage() {
           <section id="errors" className="stack">
             <h2 className="section-title">Errors</h2>
             <ul className="stack list-disc pl-5">
-              {errorItems.map(([status, response]) => (
-                <li key={status}>
-                  {status}: {response.description}
+              {depthApiErrors.map((error) => (
+                <li key={`${error.status}-${error.code}`}>
+                  {error.status}: {error.code}
                 </li>
               ))}
             </ul>
