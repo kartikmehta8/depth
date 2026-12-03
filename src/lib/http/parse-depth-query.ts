@@ -17,6 +17,14 @@ export type QueryFailure = {
   detail: string;
 };
 
+/** Query names the paid API, MCP, and OpenAPI must stay aligned on. */
+export const DEPTH_QUERY_PARAMETERS = [
+  "mint",
+  "size_usd",
+  "size",
+  "side",
+] as const;
+
 const MAX_SIZE_USD = 1_000_000;
 const DEFAULT_SIZE_USD = 1_000;
 
@@ -29,7 +37,7 @@ const DEFAULT_SIZE_USD = 1_000;
 export function parseDepthQuery(
   searchParams: URLSearchParams,
 ): { ok: true; query: DepthQuery } | { ok: false; failure: QueryFailure } {
-  const repeated = ["mint", "size_usd", "size", "side"].find(
+  const repeated = DEPTH_QUERY_PARAMETERS.find(
     (name) => searchParams.getAll(name).length > 1,
   );
   if (repeated !== undefined) {

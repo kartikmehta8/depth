@@ -28,7 +28,7 @@ buildReport({ mint, sizeUsd, side, nowMs });
 
 The page imports this function and calls it directly. It does not fetch `/api/v1/depth`.
 
-`buildReport` counts against the shared free-surface rate limit. Report responses send `Cache-Control: private, no-store`.
+`buildReport` counts against the shared free-surface rate limit unless `countRateLimit` is `false`. The paid route passes `false`, because issue #8 limits free surfaces only. The page and MCP use the default. Report responses send `Cache-Control: private, no-store`.
 
 `NoLiquidityError` from the engine becomes `422 NO_LIQUIDITY`. The page shows an empty report for that code, not a not-found page.
 
@@ -152,3 +152,4 @@ Import `EXAMPLE_MINTS` from `src/lib/example-mints.ts`. The chips are JUP, BONK,
 3. The report page shares the 20/minute limiter. It does not use a separate 30/minute limit.
 4. Report responses send `Cache-Control: private, no-store` (this still includes `no-store`).
 5. `attestation` adds `issuedAt` when the payload decodes. Signing always produces a decodable payload.
+6. The paid route calls `buildReport` with `countRateLimit: false`. The page and MCP count against the free limiter.
